@@ -49,6 +49,10 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - Si cambias `conde.js`, sube la versión como se indica arriba (el `sed` también actualiza la URL de `conde.js` dentro de `script.js`).
 
 ## Medición (GTM-NL52B7QZ)
+GTM se inserta después del evento `load` (el `gtm.start` y los eventos de `dataLayer` anteriores quedan en cola y se procesan al cargar): así no compite con el contenido inicial y el LCP en celular baja de ~4 s a ~2 s. Si agregas una página, copia el fragmento de GTM de una página existente.
+
+**Fuentes:** no se precargan. Las pilas usan respaldos con métricas ajustadas (`DM Sans Fallback`, `Fraunces Fallback` y `Fraunces H1 Fallback` para el H1 en escritorio) para que el cambio de fuente no mueva el diseño. Si cambias tamaños o pesos del H1 o del párrafo de entrada, vuelve a medir que el hero mida lo mismo con la fuente de respaldo.
+
 Todos los eventos se envían con `dataLayer.push` y respetan el modo de consentimiento (`consent_update`, clave `cd_consentimiento`, 6 meses):
 `generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`.
 
