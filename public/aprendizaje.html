@@ -19,9 +19,11 @@
   })();
   </script>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  new Date().getTime(),event:'gtm.js'});var c=function(){var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);};
+  /* GTM se carga después del evento load para no competir con el contenido inicial */
+  if(d.readyState==='complete')c();else w.addEventListener('load',c);
   })(window,document,'script','dataLayer','GTM-NL52B7QZ');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cápsulas para implementar campañas en Meta, Google y TikTok Ads — Condado Digital</title>
