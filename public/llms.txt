@@ -17,7 +17,7 @@
 ## Contenido
 
 - [Calculadoras](https://www.condadodigital.cl/calculadoras): 20 calculadoras (ROAS, CPA, CPL, CAC, LTV, hook rate, hold rate, LTV/CAC y otras métricas) y un simulador de embudo
-- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 46 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
+- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 56 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
 - [Preguntas frecuentes](https://www.condadodigital.cl/preguntas-frecuentes): respuestas breves sobre marketing digital
@@ -70,6 +70,16 @@
 - [Google tag y Google Tag Manager se unifican](https://www.condadodigital.cl/google-tag-y-tag-manager): Google convierte cada Google tag en un contenedor de Tag Manager y las instalaciones no compatibles cambian en enero de 2027. Qué revisar.
 - [Cómo aparecer en las respuestas de la IA de Google](https://www.condadodigital.cl/aparecer-en-respuestas-de-ia): Qué dice Google sobre aparecer en AI Overviews y el Modo IA: no hay requisitos especiales, pero sí prácticas que importan. Guía para pymes.
 - [Comercio agéntico](https://www.condadodigital.cl/comercio-agentico): Qué es el comercio agéntico, cuando agentes de IA buscan, comparan y compran por las personas. Datos de Chile y cómo preparar el sitio de tu pyme.
+- [Anuncios de clic a WhatsApp](https://www.condadodigital.cl/anuncios-clic-a-whatsapp): Cómo crear anuncios de clic a WhatsApp en Meta, qué objetivo elegir, cómo optimizar para leads o compras y cómo medir si los chats terminan en ventas.
+- [Cómo crear tu primera campaña en Google Ads](https://www.condadodigital.cl/como-crear-campana-google-ads): Guía para crear tu primera campaña de Búsqueda en Google Ads: objetivo, palabras clave, anuncios, presupuesto y medición. Costos y errores comunes.
+- [Performance Max](https://www.condadodigital.cl/performance-max): Qué es Performance Max de Google Ads, qué controles e informes sumó en 2025 y 2026, cuándo le conviene a una pyme y cómo evitar que gaste mal.
+- [Las campañas de Display pasan a Demand Gen](https://www.condadodigital.cl/google-display-a-demand-gen): Google mueve las campañas de Display a Demand Gen: migración voluntaria desde junio de 2026 y luego automática. Qué cambia, qué revisar y cómo migrar bien.
+- [Google Shopping y Merchant Center](https://www.condadodigital.cl/google-shopping-merchant-center): Cómo mostrar tus productos en Google gratis con Merchant Center y cuándo pasar a anuncios de Shopping. Requisitos del feed, errores y pasos para pymes.
+- [Cuenta publicitaria de Meta restringida: qué hacer](https://www.condadodigital.cl/cuenta-publicitaria-meta-restringida): Por qué Meta restringe cuentas publicitarias, portafolios y páginas, cómo pedir una revisión en Calidad de la cuenta y cómo prevenir bloqueos en tu pyme.
+- [TikTok Ads para pymes](https://www.condadodigital.cl/tiktok-ads-para-pymes): Cómo funciona TikTok Ads para pymes en Chile: estructura, presupuesto mínimo, Smart+, creatividades que funcionan y cómo medir. Guía con ejemplo.
+- [Pinterest Ads en Chile](https://www.condadodigital.cl/pinterest-ads-chile): Pinterest Ads funciona en Chile desde 2022. Objetivos de campaña, Performance+, presupuesto, rubros donde rinde mejor y cómo empezar si tienes una pyme.
+- [Publicidad con influencers en Chile: qué exige la ley](https://www.condadodigital.cl/publicidad-con-influencers-chile): Qué dice la circular del SERNAC sobre publicidad nativa e influencers, qué debe declarar una marca y cómo trabajar con creadores sin infringir la ley.
+- [ROAS y ROAS de equilibrio](https://www.condadodigital.cl/roas-de-equilibrio): Qué es el ROAS, cómo calcular tu ROAS de equilibrio según tu margen y cómo usarlo para fijar el ROAS objetivo en Google Ads y Meta. Con fórmula y ejemplo.
 
 ## Glosario
 
