@@ -28,8 +28,8 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - `/recursos` ya no existe: redirige con 301 a `/calculadoras` (`_redirects`).
 - Cuando `/blog`, `/aprendizaje` y `/noticias` tengan contenido: quita su `<meta name="robots" content="noindex, follow">` y vuelve a agregarlas a `sitemap.xml`, `llms.txt` y al `INDICE` de `script.js` (el blog también al pie; de Aprendizaje quita la etiqueta «Próximamente» del pie). Para reactivar el contenido que estaba oculto, cópialo desde `borradores/inicio-proximos-articulos.html`, `borradores/blog-filtros-y-articulos.html` y `borradores/aprendizaje-capsulas.html`: cada bloque indica en qué página y en qué posición va.
 - No usar la etiqueta «Nuevo» en tarjetas ni artículos, ni en los actuales ni en los futuros.
-- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261129b`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
-  `sed -i '' 's/?v=20261129b/?v=20261201a/g' public/*.html public/script.js`
+- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261129c`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
+  `sed -i '' 's/?v=20261129c/?v=20261201a/g' public/*.html public/script.js`
 - Archivos internos: no hace falta ocultarlos. Si un archivo no debe publicarse, déjalo fuera de `public/` (por ejemplo, en `borradores/` o `contenido/`). Nunca pongas en `public/` notas, borradores ni archivos de trabajo.
 - No dejes notas internas en comentarios HTML de las páginas publicadas: cualquiera puede verlas con «Ver código fuente». Las notas van en `borradores/`, en el README o en `contenido/`.
 
@@ -49,6 +49,10 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - Si cambias `conde.js`, sube la versión como se indica arriba (el `sed` también actualiza la URL de `conde.js` dentro de `script.js`).
 
 ## Medición (GTM-NL52B7QZ)
+GTM se inserta después del evento `load` (el `gtm.start` y los eventos de `dataLayer` anteriores quedan en cola y se procesan al cargar): así no compite con el contenido inicial y el LCP en celular baja de ~4 s a ~2 s. Si agregas una página, copia el fragmento de GTM de una página existente.
+
+**Fuentes:** no se precargan. Las pilas usan respaldos con métricas ajustadas (`DM Sans Fallback`, `Fraunces Fallback` y `Fraunces H1 Fallback` para el H1 en escritorio) para que el cambio de fuente no mueva el diseño. Si cambias tamaños o pesos del H1 o del párrafo de entrada, vuelve a medir que el hero mida lo mismo con la fuente de respaldo.
+
 Todos los eventos se envían con `dataLayer.push` y respetan el modo de consentimiento (`consent_update`, clave `cd_consentimiento`, 6 meses):
 `generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`.
 
