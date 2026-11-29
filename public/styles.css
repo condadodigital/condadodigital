@@ -922,7 +922,7 @@ button.pg-btn{border:0;cursor:pointer;font-family:'DM Sans',sans-serif}
 .ar-foto{margin:0;animation:pgIn 1s cubic-bezier(.2,.9,.2,1) .3s both}
 .ar-foto img{display:block;width:100%;height:auto;border-radius:22px;border:1.5px solid #0B1512;box-shadow:0 30px 60px -34px rgba(11,21,18,.5);background:#F7F5EF}
 .ar-fig{margin:30px 0 34px}
-.ar-fig img{display:block;width:auto;max-width:100%;height:auto;border-radius:14px;border:1.5px solid #0B1512;box-shadow:0 18px 40px -28px rgba(11,21,18,.45);background:#FFFFFF}
+.ar-fig img{display:block;max-width:100%;height:auto;border-radius:14px;border:1.5px solid #0B1512;box-shadow:0 18px 40px -28px rgba(11,21,18,.45);background:#FFFFFF}
 .ar-fig figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55635B}
 .ar-cv{position:absolute;width:300px;border-radius:22px;background:#FFFFFF;border:1.5px solid #0B1512;padding:20px;box-shadow:0 30px 60px -34px rgba(11,21,18,.5)}
 .ar-cv small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#1D4ED8;margin-bottom:12px}
