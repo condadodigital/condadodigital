@@ -139,9 +139,9 @@
   font-style: normal;
   font-weight: 100 900;
   src: local('Georgia Bold'), local('Georgia-Bold');
-  size-adjust: 81.42%;
-  ascent-override: 120.12%;
-  descent-override: 31.32%;
+  size-adjust: 93.76%;
+  ascent-override: 104.31%;
+  descent-override: 27.20%;
   line-gap-override: 0%;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
 }
@@ -150,9 +150,31 @@
   font-style: italic;
   font-weight: 100 900;
   src: local('Georgia Bold Italic'), local('Georgia-BoldItalic');
-  size-adjust: 75.64%;
-  ascent-override: 129.3%;
-  descent-override: 33.71%;
+  size-adjust: 85.24%;
+  ascent-override: 114.73%;
+  descent-override: 29.92%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
+}
+@font-face {
+  font-family: 'Fraunces H1 Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 82.50%;
+  ascent-override: 118.55%;
+  descent-override: 30.91%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
+}
+@font-face {
+  font-family: 'Fraunces H1 Fallback';
+  font-style: italic;
+  font-weight: 100 900;
+  src: local('Georgia Bold Italic'), local('Georgia-BoldItalic');
+  size-adjust: 76.00%;
+  ascent-override: 128.68%;
+  descent-override: 33.55%;
   line-gap-override: 0%;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
 }
@@ -160,18 +182,18 @@
   font-family: 'DM Sans Fallback';
   font-weight: 100 549;
   src: local('Arial'), local('ArialMT');
-  size-adjust: 100.96%;
-  ascent-override: 98.26%;
-  descent-override: 30.71%;
+  size-adjust: 104.17%;
+  ascent-override: 95.23%;
+  descent-override: 29.76%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: 'DM Sans Fallback';
   font-weight: 550 900;
   src: local('Arial Bold'), local('Arial-BoldMT');
-  size-adjust: 99.16%;
-  ascent-override: 100.04%;
-  descent-override: 31.26%;
+  size-adjust: 102.00%;
+  ascent-override: 97.25%;
+  descent-override: 30.39%;
   line-gap-override: 0%;
 }
 body{margin:0;background:#F7F5EF}
@@ -729,6 +751,8 @@ body,x-dc{font-family:'DM Sans','DM Sans Fallback',system-ui,-apple-system,sans-
 .pg-crumb a:hover{color:#0B1512;text-decoration:underline}
 .pg-kick{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#1D4ED8}
 .pg-h1{margin:0;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:700;font-size:clamp(50px,6.4vw,96px);line-height:1;letter-spacing:-2.8px}
+/* En escritorio el H1 es grande y Fraunces se ve más angosta (eje óptico): usa su propio respaldo para no mover el diseño al cargar la fuente */
+@media (min-width:761px){.pg-h1{font-family:'Fraunces','Fraunces H1 Fallback',serif}}
 .pg-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .pg-h1 .ln>span{display:inline-block;animation:svUp 1s cubic-bezier(.2,.9,.2,1) both}
 .pg-em{font-style:italic;font-weight:600;background:linear-gradient(transparent 68%,#C8F169 68%) no-repeat;background-size:0% 100%;animation:pgMark 1s cubic-bezier(.7,0,.2,1) .9s forwards}
