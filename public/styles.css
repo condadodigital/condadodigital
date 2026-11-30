@@ -892,8 +892,11 @@ button.pg-btn{border:0;cursor:pointer;font-family:'DM Sans','DM Sans Fallback',s
 .ef .pg-tag{align-self:flex-start}
 .ef-t{font-family:'Fraunces','Fraunces Fallback',serif;font-weight:700;font-size:23px;line-height:1.2;letter-spacing:-.3px}
 .ef-hint{margin-top:auto;font-size:12.5px;font-weight:700;color:#55635B}
-.ef-im{display:block;flex:none;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-top:auto;background:#F1EEE6}
-.ef-im+.ef-hint{margin-top:0}
+.ef-bg{position:absolute;inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);object-fit:cover;border-radius:22px;background:#F1EEE6;z-index:0}
+.ef.con-img .ef-f::after{content:"";position:absolute;inset:-1.5px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.35) 52%,rgba(255,255,255,0) 66%,rgba(255,255,255,0) 78%,rgba(255,255,255,.85) 100%);z-index:0;pointer-events:none}
+.ef.con-img.ef-vr .ef-f::after{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.35) 52%,rgba(255,255,255,0) 66%,rgba(255,255,255,0) 78%,rgba(255,255,255,var(--vh)) 87%,rgba(255,255,255,.85) 100%)}
+.ef.con-img .ef-f>:not(.ef-bg){position:relative;z-index:1}
+.ef.con-img .pg-tag{background:rgba(255,255,255,.7)}
 .ef-cat{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C8F169}
 .ef-d{font-size:15px;line-height:1.6;color:#D3DCD5}
 .ef-terms{display:flex;flex-wrap:wrap;gap:6px}
