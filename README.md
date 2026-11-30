@@ -28,8 +28,8 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - `/recursos` ya no existe: redirige con 301 a `/calculadoras` (`_redirects`).
 - Cuando `/blog`, `/aprendizaje` y `/noticias` tengan contenido: quita su `<meta name="robots" content="noindex, follow">` y vuelve a agregarlas a `sitemap.xml`, `llms.txt` y al `INDICE` de `script.js` (el blog también al pie; de Aprendizaje quita la etiqueta «Próximamente» del pie). Para reactivar el contenido que estaba oculto, cópialo desde `borradores/inicio-proximos-articulos.html`, `borradores/blog-filtros-y-articulos.html` y `borradores/aprendizaje-capsulas.html`: cada bloque indica en qué página y en qué posición va.
 - No usar la etiqueta «Nuevo» en tarjetas ni artículos, ni en los actuales ni en los futuros.
-- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261129c`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
-  `sed -i '' 's/?v=20261129c/?v=20261201a/g' public/*.html public/script.js`
+- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261130b`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
+  `sed -i '' 's/?v=20261130b/?v=20261201a/g' public/*.html public/script.js`
 - **Portadas de los artículos de la Enciclopedia** (`public/img/portadas/<slug>/`): se generan desde los originales de Magnific (que no se suben al repositorio) en 4 versiones:
   - `<slug>-computador.webp`: 1920×1080, menos de 200 KB.
   - `<slug>-telefono.webp`: **900×1600**, de unos 30 a 70 KB (calidad 76). No uses 1080×1920: con esa versión el LCP en teléfono pasó de 2,5 s.
