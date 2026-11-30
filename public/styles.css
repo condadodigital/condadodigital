@@ -692,7 +692,7 @@ input[type=range]{cursor:pointer}
   .pq-grid{grid-template-columns:minmax(0,1fr)!important}
   .ct-grid,.ab-found,.ab-man,.ct-row,.gr-grid,.lg-grid{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
   .ct-form{padding:24px!important}
-  .ef-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.ef{min-height:395px!important}
+  .ef-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.ef{min-height:395px!important}.ef:not(.con-img){min-height:230px!important}
   .dq{padding:30px 20px 24px!important;border-radius:22px!important}.dq-q h3,.dq-res h3{font-size:25px!important}.dq-o{font-size:15px!important;padding:13px 14px!important}
   .dq-ov{height:auto!important;top:0!important;align-items:flex-start!important;padding:16px!important}
   .ar-grid{grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding:16px 20px 64px!important}
