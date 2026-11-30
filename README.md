@@ -30,6 +30,12 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - No usar la etiqueta «Nuevo» en tarjetas ni artículos, ni en los actuales ni en los futuros.
 - Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261129c`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
   `sed -i '' 's/?v=20261129c/?v=20261201a/g' public/*.html public/script.js`
+- **Portadas de los artículos de la Enciclopedia** (`public/img/portadas/<slug>/`): se generan desde los originales de Magnific (que no se suben al repositorio) en 4 versiones:
+  - `<slug>-computador.webp`: 1920×1080, menos de 200 KB.
+  - `<slug>-telefono.webp`: **900×1600**, de unos 30 a 70 KB (calidad 76). No uses 1080×1920: con esa versión el LCP en teléfono pasó de 2,5 s.
+  - `<slug>-card.webp`: 1200×675, recorte de la mitad derecha de la de computador, menos de 120 KB (para las tarjetas de `/enciclopedia`).
+  - `<slug>-og.jpg`: 1200×630, mismo recorte, menos de 200 KB; va en `og:image`, `twitter:image` y el `image` del JSON-LD.
+  En la página van con `.con-portada` / `.ar-pt` / `.ar-portada` y un `<picture>`: `<source media="(max-width: 760px)">` con la de teléfono (`width="900" height="1600"`) e `<img>` con la de computador (`alt=""`, `aria-hidden`, `fetchpriority="high"`), más dos `<link rel="preload" as="image">` con `media="(max-width: 760px)"` y `media="(min-width: 761px)"`. Ejemplo: `public/sitio-web.html`.
 - Archivos internos: no hace falta ocultarlos. Si un archivo no debe publicarse, déjalo fuera de `public/` (por ejemplo, en `borradores/` o `contenido/`). Nunca pongas en `public/` notas, borradores ni archivos de trabajo.
 - No dejes notas internas en comentarios HTML de las páginas publicadas: cualquiera puede verlas con «Ver código fuente». Las notas van en `borradores/`, en el README o en `contenido/`.
 
