@@ -120,7 +120,7 @@
   $(".tl-next", tl).addEventListener("click", function () { var n = CALC[(ci + 1) % CALC.length].s; if (pagCalc) { location.href = urlCalc(n); return; } elegir((ci + 1) % CALC.length, true); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-calc], [data-ir-calc]");
-    if (!a) return;
+    if (!a || a === document.body) return; // en /calculadoras/* el body lleva data-calc: no cancelar todos los clics
     var i = idx(a.getAttribute("data-calc") || a.getAttribute("data-ir-calc"));
     if (i < 0) return;
     e.preventDefault(); elegir(i, true);
