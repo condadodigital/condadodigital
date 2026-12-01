@@ -16,11 +16,47 @@
 
 ## Contenido
 
-- [Calculadoras](https://www.condadodigital.cl/calculadoras): 20 calculadoras (ROAS, CPA, CPL, CAC, LTV, hook rate, hold rate, LTV/CAC y otras métricas) y un simulador de embudo
+- [Condado Gadgets](https://www.condadodigital.cl/calculadoras): herramientas de marketing gratis: 20 calculadoras, simuladores de anuncios de Google, Meta y TikTok, panel de crecimiento, nomenclaturas, UTM y plan de medición (detalle en la sección «Condado Gadgets»)
 - [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 55 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
 - [Preguntas frecuentes](https://www.condadodigital.cl/preguntas-frecuentes): respuestas breves sobre marketing digital
+
+## Condado Gadgets
+
+- [Condado Gadgets](https://www.condadodigital.cl/calculadoras): índice de todas las herramientas de marketing gratis de Condado Digital
+- [Calculadora de ROAS](https://www.condadodigital.cl/calculadoras/roas): Retorno de la inversión publicitaria (ingresos ÷ inversión), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de ROI](https://www.condadodigital.cl/calculadoras/roi): Retorno de la inversión ((ingresos − costos) ÷ costos), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CPA](https://www.condadodigital.cl/calculadoras/cpa): Costo por adquisición (inversión ÷ conversiones), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CPC](https://www.condadodigital.cl/calculadoras/cpc): Costo por clic (inversión ÷ clics), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CPM](https://www.condadodigital.cl/calculadoras/cpm): Costo por mil impresiones, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CPV](https://www.condadodigital.cl/calculadoras/cpv): Costo por visualización de video, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CPL](https://www.condadodigital.cl/calculadoras/cpl): Costo por lead (inversión ÷ leads), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CTR](https://www.condadodigital.cl/calculadoras/ctr): Tasa de clics (clics ÷ impresiones), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CVR](https://www.condadodigital.cl/calculadoras/cvr): Tasa de conversión (conversiones ÷ clics), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de frecuencia](https://www.condadodigital.cl/calculadoras/frecuencia): Veces que te ve cada persona (impresiones ÷ alcance), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de hook rate](https://www.condadodigital.cl/calculadoras/hook-rate): Tasa de enganche del video (reproducciones de 3 s ÷ impresiones), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de hold rate](https://www.condadodigital.cl/calculadoras/hold-rate): Tasa de retención del video (ThruPlays ÷ reproducciones de 3 s), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de ER por alcance](https://www.condadodigital.cl/calculadoras/er-alcance): Tasa de interacción (engagement) sobre el alcance, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de ER por seguidores](https://www.condadodigital.cl/calculadoras/er-seguidores): Tasa de interacción (engagement) sobre los seguidores, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de crecimiento de seguidores](https://www.condadodigital.cl/calculadoras/seguidores): Crecimiento neto de seguidores en un periodo, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de guardados](https://www.condadodigital.cl/calculadoras/guardados): Tasa de guardados (guardados ÷ alcance), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de CAC](https://www.condadodigital.cl/calculadoras/cac): Costo de adquisición de clientes ((marketing + ventas) ÷ clientes nuevos), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de LTV](https://www.condadodigital.cl/calculadoras/ltv): Valor de vida del cliente, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de LTV/CAC](https://www.condadodigital.cl/calculadoras/ltv-cac): Relación entre el valor del cliente y lo que cuesta conseguirlo, con ejemplo en pesos chilenos y cómo leer el resultado
+- [Calculadora de ticket promedio](https://www.condadodigital.cl/calculadoras/ticket): Ticket promedio (ingresos ÷ pedidos), con ejemplo en pesos chilenos y cómo leer el resultado
+- [Panel de crecimiento](https://www.condadodigital.cl/panel-de-crecimiento): Tus métricas de marketing en vivo, por mes o por canal: CTR, CPC, costo por lead, CPA, CAC, ROAS real vs. ROAS de equilibrio, LTV, LTV/CAC y payback
+- [Planificar la inversión](https://www.condadodigital.cl/planificar-inversion): ROAS de equilibrio, cuánto invertir para llegar a tu meta de ventas y tamaño de muestra para una prueba A/B
+- [Pruebas de campañas](https://www.condadodigital.cl/pruebas-de-campanas): Significancia de una prueba A/B y detección de fatiga creativa
+- [Simulador de embudo](https://www.condadodigital.cl/simulador-de-embudo): De la inversión a la venta: mueve inversión, CPM, CTR y tasas de conversión y mira cuántos leads, ventas e ingresos salen
+- [Simulador de Google Ads](https://www.condadodigital.cl/simulador-google-ads): Vista previa de anuncios de Búsqueda, Performance Max, Demand Gen y Display, con límites de caracteres y práctica con puntaje
+- [Simulador de Meta Ads](https://www.condadodigital.cl/simulador-meta-ads): Vista previa en Feed, Stories y Reels de Facebook e Instagram, corte del «Ver más», zona segura y práctica con puntaje
+- [Simulador de TikTok Ads](https://www.condadodigital.cl/simulador-tiktok-ads): Vista previa In-Feed con zona de interfaz, límites de texto y práctica de campaña con puntaje
+- [Armador de nomenclaturas](https://www.condadodigital.cl/armador-de-nomenclaturas): Nombres de campañas, conjuntos y anuncios con una regla fija, validador y plantilla Excel
+- [Constructor de UTM](https://www.condadodigital.cl/constructor-de-utm): Enlaces con parámetros UTM para Meta, Google Ads, TikTok y correo, con validación y parámetros dinámicos
+- [Link de WhatsApp](https://www.condadodigital.cl/link-de-whatsapp): Enlace de WhatsApp con mensaje predefinido y código de seguimiento por campaña
+- [Plan de medición](https://www.condadodigital.cl/plan-de-medicion): Tabla de eventos para GA4, Meta y TikTok según tu negocio: formulario, tienda online o WhatsApp
+- [Checklist de píxel y API de conversiones](https://www.condadodigital.cl/checklist-pixel-capi): Verificación del píxel de Meta y TikTok, API de conversiones, deduplicación, GA4 y Google Ads antes de invertir
 
 ## Enciclopedia
 

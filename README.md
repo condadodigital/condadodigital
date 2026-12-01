@@ -9,7 +9,7 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - `public/`: el sitio completo. `index.html` y demás páginas (incluidas las 5 landings de servicios y `gracias.html`), `styles.css`, `script.js`, los módulos de página, `img/`, `fonts/`, `favicon.svg`, `logo.svg`, `robots.txt`, `sitemap.xml`, `llms.txt`, `404.html`, `_headers` y `_redirects`
   - `styles.css`: sistema de diseño del rediseño 2026 (fuentes locales, cabecera `k-*`, páginas `pg-*`, artículos `ar-*`, El Conde `ec-*`, cookies `ck-*`)
   - `script.js`: script global de todas las páginas: menú móvil, buscador de `/buscar` (agrega cada contenido nuevo al arreglo `INDICE`), aviso y panel de cookies, formulario emergente, botón de El Conde, compartir, «¿Te sirvió este artículo?» y eventos de medición
-  - Módulos que se cargan solo en su página: `inicio.js` (intro, pasos, teléfono con chat, video y calculadora del inicio), `calculadoras.js` (las 20 calculadoras, el simulador de embudo y la historia de Camila), `enciclopedia.js` (filtros, buscador y autodiagnóstico), `glosario.js` (pestañas A–Z, filtros, buscador y quiz) y `articulo.js` (índice activo de los artículos)
+  - Módulos que se cargan solo en su página: `inicio.js` (intro, pasos, teléfono con chat, video y calculadora del inicio), `calculadoras.js` (las 20 calculadoras de `/calculadoras` y de `/calculadoras/<x>`), `enciclopedia.js` (filtros, buscador y autodiagnóstico), `glosario.js` (pestañas A–Z, filtros, buscador y quiz) y `articulo.js` (índice activo de los artículos)
   - `img/`: avatar.jpg, retrato.webp (foto del fundador en `/acerca#fundador`), logo-condado-digital-512.png (logo cuadrado para el JSON-LD de Organization), manifiesto-2026.mp4 y manifiesto-portada-2026.jpg (video del inicio), og-condado-digital.jpg (imagen para compartir en redes, 1200x630) y `conde/` (El Conde).
   - `fonts/`: Fraunces y DM Sans alojadas en el sitio (antes Google Fonts)
   - `_headers`: caché de Cloudflare Pages (1 año para imágenes, fuentes y SVG)
@@ -27,8 +27,8 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - `/recursos` ya no existe: redirige con 301 a `/calculadoras` (`_redirects`).
 - Cuando `/blog`, `/aprendizaje` y `/noticias` tengan contenido: quita su `<meta name="robots" content="noindex, follow">` y vuelve a agregarlas a `sitemap.xml`, `llms.txt` y al `INDICE` de `script.js` (el blog también al pie; de Aprendizaje quita la etiqueta «Próximamente» del pie). Para reactivar el contenido que estaba oculto, cópialo desde `borradores/inicio-proximos-articulos.html`, `borradores/blog-filtros-y-articulos.html` y `borradores/aprendizaje-capsulas.html`: cada bloque indica en qué página y en qué posición va.
 - No usar la etiqueta «Nuevo» en tarjetas ni artículos, ni en los actuales ni en los futuros.
-- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261130d`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
-  `sed -i '' 's/?v=20261130d/?v=20261201a/g' public/*.html public/script.js`
+- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261201a`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
+  `sed -i '' 's/?v=20261201a/?v=20261201b/g' public/*.html public/calculadoras/*.html public/script.js`
 - **Portadas de los artículos de la Enciclopedia** (`public/img/portadas/<slug>/`): se generan desde los originales de Magnific (que no se suben al repositorio) en 4 versiones:
   - `<slug>-computador.webp`: 1920×1080, menos de 200 KB.
   - `<slug>-telefono.webp`: **900×1600**, de unos 30 a 70 KB (calidad 76). No uses 1080×1920: con esa versión el LCP en teléfono pasó de 2,5 s.
@@ -38,6 +38,14 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
   En la página van con `.con-portada` / `.ar-pt` / `.ar-portada` y un `<picture>`: `<source media="(max-width: 760px)">` con la de teléfono (`width="900" height="1600"`) e `<img>` con la de computador (`alt=""`, `aria-hidden`, `fetchpriority="high"`), más dos `<link rel="preload" as="image">` con `media="(max-width: 760px)"` y `media="(min-width: 761px)"`. Ejemplo: `public/sitio-web.html`.
 - Archivos internos: no hace falta ocultarlos. Si un archivo no debe publicarse, déjalo fuera de `public/` (por ejemplo, en `borradores/` o `contenido/`). Nunca pongas en `public/` notas, borradores ni archivos de trabajo.
 - No dejes notas internas en comentarios HTML de las páginas publicadas: cualquiera puede verlas con «Ver código fuente». Las notas van en `borradores/`, en el README o en `contenido/`.
+
+## Condado Gadgets (herramientas)
+- Índice en `/calculadoras` (`public/calculadoras.html`); «Condado Gadgets» del menú lleva ahí y va marcado como página actual en todas las páginas de herramientas.
+- Calculadoras individuales en `public/calculadoras/<x>.html` (URL `/calculadoras/<x>`): roas, roi, cpa, cpc, cpm, cpv, cpl, ctr, cvr, frecuencia, hook-rate, hold-rate, er-alcance, er-seguidores, seguidores, guardados, cac, ltv, ltv-cac y ticket. Las anclas antiguas (`/calculadoras#roas`) siguen funcionando en el índice.
+- Herramientas con URL plana: `panel-de-crecimiento`, `planificar-inversion`, `pruebas-de-campanas`, `simulador-de-embudo`, `simulador-google-ads`, `simulador-meta-ads`, `simulador-tiktok-ads`, `armador-de-nomenclaturas`, `constructor-de-utm`, `link-de-whatsapp`, `plan-de-medicion` y `checklist-pixel-capi`.
+- Recursos propios: `gx.css` (estilos), `gadgets.js` (paneles, planificación, pruebas, nomenclaturas, UTM, WhatsApp, medición y checklist), `simuladores.js` (simuladores de anuncios y de embudo), `gx-conv.js` (eventos `gadget_*`) y `Plantilla-nomenclaturas-Condado-Digital.xlsx`. Llevan la misma versión `?v=` que el resto y se suben con el mismo `sed`.
+- Cada página define `window.cdCalcHref` (devuelve `"/calculadoras/"+s`) y `window.cdUtmUrl` (`"/constructor-de-utm"`). Todos los enlaces y recursos usan rutas absolutas desde la raíz, porque las calculadoras están en una subcarpeta.
+- El `<body>` lleva `data-gadget="<url sin barra inicial>"`, que es el valor del parámetro `gadget` de los eventos.
 
 ## Landings de servicios
 - Son 5, con URL plana: `public/paid-media.html`, `public/social-media.html`, `public/mentorias.html`, `public/diseno-web.html` y `public/seo.html`. Usan las clases `pg-*` de `styles.css`.
@@ -60,7 +68,7 @@ GTM se inserta después del evento `load` (el `gtm.start` y los eventos de `data
 **Fuentes:** no se precargan. Las pilas usan respaldos con métricas ajustadas (`DM Sans Fallback`, `Fraunces Fallback` y `Fraunces H1 Fallback` para el H1 en escritorio) para que el cambio de fuente no mueva el diseño. Si cambias tamaños o pesos del H1 o del párrafo de entrada, vuelve a medir que el hero mida lo mismo con la fuente de respaldo.
 
 Todos los eventos se envían con `dataLayer.push` y respetan el modo de consentimiento (`consent_update`, clave `cd_consentimiento`, 6 meses):
-`generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`.
+`generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`. Condado Gadgets suma `gadget_usado`, `gadget_cta_click`, `plantilla_descarga`, `gadget_descarga` y `sim_archivo_subido` (y usa `formulario_iniciado` y `generate_lead` con `formulario=plantilla_nomenclatura`).
 
 ## Cómo crear contenido nuevo con las plantillas
 Las plantillas están en `borradores/` y usan el mismo encabezado, menú, pie y GTM que el resto del sitio:
