@@ -7,7 +7,7 @@ Guía interna (no se publica: está fuera de `public/`).
 Desde el 23-11-2026 el sitio sigue las maquetas aprobadas del rediseño (carpeta local `rediseno-2026/`, fuera del repositorio): escritorio a 1440 px y teléfono a 390 px. Todo vive en `public/styles.css`:
 
 - **Marca:** blanco y negro minimalista; verde `#1E6B47` para botones sobre claro y palabras destacadas; lima `#C8F169` solo como acento (destacador a mano, botones sobre oscuro). Lima nunca como texto sobre fondo claro. Poco verde, a propósito.
-- **Cabecera** (`.k-head`): negro `#0B1512` al 94 % con desenfoque; menú Servicios, Cómo trabajamos, Enciclopedia, Glosario, Calculadoras y Aprendizaje, y el botón «Hablemos» que abre el formulario. «Quiénes somos» y «Contacto» se enlazan solo desde el pie.
+- **Cabecera** (`.k-head`): negro `#0B1512` al 94 % con desenfoque; menú Servicios, Cómo trabajamos, Enciclopedia, Condado Gadgets (`/calculadoras`) y Aprendizaje, y el botón «Contacto» (verde con punto lima) que abre el formulario. En el menú móvil, «Contacto» va además como último enlace, a `/contacto`. En las páginas de Condado Gadgets, ese enlace va marcado como página actual (`aria-current="page"` y lima `#C8F169`, sobre la cabecera oscura). El glosario se enlaza desde el pie y el buscador; «Quiénes somos» solo desde el pie. El botón «Hablemos» de la franja final de los artículos no cambia.
 - **Pie** (`.k-foot`): 4 columnas y solo 4 redes (Instagram, Facebook, YouTube y LinkedIn). «Configurar cookies» reabre el panel.
 - **Franja final «Hablemos»** (`.k-grid-dark`): fondo noche `#05070A`, letras que se animan una a una y botón lima.
 - **Palabras que rotan** (`.pr-rot`, `.sv-rot`): cambian cada 2,5 s con destacador lima dibujado a mano; con movimiento reducido queda fija la primera.
