@@ -27,8 +27,8 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - `/recursos` ya no existe: redirige con 301 a `/calculadoras` (`_redirects`).
 - Cuando `/blog`, `/aprendizaje` y `/noticias` tengan contenido: quita su `<meta name="robots" content="noindex, follow">` y vuelve a agregarlas a `sitemap.xml`, `llms.txt` y al `INDICE` de `script.js` (el blog también al pie; de Aprendizaje quita la etiqueta «Próximamente» del pie). Para reactivar el contenido que estaba oculto, cópialo desde `borradores/inicio-proximos-articulos.html`, `borradores/blog-filtros-y-articulos.html` y `borradores/aprendizaje-capsulas.html`: cada bloque indica en qué página y en qué posición va.
 - No usar la etiqueta «Nuevo» en tarjetas ni artículos, ni en los actuales ni en los futuros.
-- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261201d`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
-  `sed -i '' 's/?v=20261201d/?v=20261201e/g' public/*.html public/calculadoras/*.html public/script.js`
+- Imágenes, fuentes y SVG tienen caché de 1 año: si reemplazas uno, usa un nombre de archivo nuevo y actualiza las referencias. `styles.css`, `script.js`, `conde.js` y los módulos de página llevan una misma versión en su URL (`?v=20261201e`): **cada vez que cambies uno de ellos, sube la versión en todas las páginas y en `script.js`** (que carga `conde.js`), por ejemplo:
+  `sed -i '' 's/?v=20261201e/?v=20261201f/g' public/*.html public/calculadoras/*.html public/script.js`
 - **Portadas de los artículos de la Enciclopedia** (`public/img/portadas/<slug>/`): se generan desde los originales de Magnific (que no se suben al repositorio) en 4 versiones:
   - `<slug>-computador.webp`: 1920×1080, menos de 200 KB.
   - `<slug>-telefono.webp`: **900×1600**, de unos 30 a 70 KB (calidad 76). No uses 1080×1920: con esa versión el LCP en teléfono pasó de 2,5 s.
@@ -46,6 +46,7 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 - Recursos propios: `gx.css` (estilos), `gadgets.js` (paneles, planificación, pruebas, nomenclaturas, UTM, WhatsApp, medición y checklist), `simuladores.js` (simuladores de anuncios y de embudo), `gx-conv.js` (eventos `gadget_*`) y `Plantilla-nomenclaturas-Condado-Digital.xlsx`. Llevan la misma versión `?v=` que el resto y se suben con el mismo `sed`.
 - Cada página define `window.cdCalcHref` (devuelve `"/calculadoras/"+s`) y `window.cdUtmUrl` (`"/constructor-de-utm"`). Todos los enlaces y recursos usan rutas absolutas desde la raíz, porque las calculadoras están en una subcarpeta.
 - El `<body>` lleva `data-gadget="<url sin barra inicial>"`, que es el valor del parámetro `gadget` de los eventos.
+- La plantilla de nomenclatura se descarga directo, sin pedir datos: el botón `.cv-dl` de la caja `.gx-cv` lleva `data-gx-dl="plantilla"` y mide `plantilla_descarga`. Ninguna página de herramientas envía nada a Formspree.
 
 ## Landings de servicios
 - Son 5, con URL plana: `public/paid-media.html`, `public/social-media.html`, `public/mentorias.html`, `public/diseno-web.html` y `public/seo.html`. Usan las clases `pg-*` de `styles.css`.
@@ -68,7 +69,7 @@ GTM se inserta después del evento `load` (el `gtm.start` y los eventos de `data
 **Fuentes:** no se precargan. Las pilas usan respaldos con métricas ajustadas (`DM Sans Fallback`, `Fraunces Fallback` y `Fraunces H1 Fallback` para el H1 en escritorio) para que el cambio de fuente no mueva el diseño. Si cambias tamaños o pesos del H1 o del párrafo de entrada, vuelve a medir que el hero mida lo mismo con la fuente de respaldo.
 
 Todos los eventos se envían con `dataLayer.push` y respetan el modo de consentimiento (`consent_update`, clave `cd_consentimiento`, 6 meses):
-`generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`. Condado Gadgets suma `gadget_usado`, `gadget_cta_click`, `plantilla_descarga`, `gadget_descarga` y `sim_archivo_subido` (y usa `formulario_iniciado` y `generate_lead` con `formulario=plantilla_nomenclatura`).
+`generate_lead`, `gracias_vista`, `formulario_iniciado`, `servicio_click`, `conde_abierto`, `conde_opcion`, `conde_resultado`, `diagnostico_completado`, `glosario_quiz`, `calculadora_usada`, `calculadora_objetivo`, `embudo_usado`, `camila_paso`, `articulo_util` y `compartir`. Condado Gadgets suma `gadget_usado`, `gadget_cta_click`, `plantilla_descarga`, `gadget_descarga` y `sim_archivo_subido`.
 
 ## Cómo crear contenido nuevo con las plantillas
 Las plantillas están en `borradores/` y usan el mismo encabezado, menú, pie y GTM que el resto del sitio:
