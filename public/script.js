@@ -11,7 +11,39 @@
   window.cdEsc = esc;
 
   const INDICE = [
-  { t: "Calculadoras de marketing (20 métricas)", u: "/calculadoras", tipo: "Recurso", k: "calculadora roas roi cpa cpl cac cpc cpm cpv ctr cvr frecuencia hook rate hold rate engagement seguidores guardados ticket ltv ltv/cac simulador embudo metricas" },
+  { t: "Condado Gadgets: calculadoras y herramientas de marketing", u: "/calculadoras", tipo: "Recurso", k: "condado gadgets herramientas calculadora roas roi cpa cpl cac cpc cpm cpv ctr cvr frecuencia hook rate hold rate engagement seguidores guardados ticket ltv ltv/cac simulador embudo metricas" },
+  { t: "Calculadora de ROAS", u: "/calculadoras/roas", tipo: "Recurso", k: "calculadora roas retorno inversion publicitaria formula" },
+  { t: "Calculadora de ROI", u: "/calculadoras/roi", tipo: "Recurso", k: "calculadora roi retorno inversion rentabilidad formula" },
+  { t: "Calculadora de CPA", u: "/calculadoras/cpa", tipo: "Recurso", k: "calculadora cpa costo por adquisicion conversion formula" },
+  { t: "Calculadora de CPC", u: "/calculadoras/cpc", tipo: "Recurso", k: "calculadora cpc costo por clic formula" },
+  { t: "Calculadora de CPM", u: "/calculadoras/cpm", tipo: "Recurso", k: "calculadora cpm costo mil impresiones formula" },
+  { t: "Calculadora de CPV", u: "/calculadoras/cpv", tipo: "Recurso", k: "calculadora cpv costo por visualizacion video formula" },
+  { t: "Calculadora de CPL", u: "/calculadoras/cpl", tipo: "Recurso", k: "calculadora cpl costo por lead prospecto formula" },
+  { t: "Calculadora de CTR", u: "/calculadoras/ctr", tipo: "Recurso", k: "calculadora ctr tasa de clics click through rate formula" },
+  { t: "Calculadora de CVR", u: "/calculadoras/cvr", tipo: "Recurso", k: "calculadora cvr tasa de conversion formula" },
+  { t: "Calculadora de frecuencia", u: "/calculadoras/frecuencia", tipo: "Recurso", k: "calculadora frecuencia impresiones alcance formula" },
+  { t: "Calculadora de hook rate", u: "/calculadoras/hook-rate", tipo: "Recurso", k: "calculadora hook rate enganche video formula" },
+  { t: "Calculadora de hold rate", u: "/calculadoras/hold-rate", tipo: "Recurso", k: "calculadora hold rate retencion video thruplay formula" },
+  { t: "Calculadora de ER por alcance", u: "/calculadoras/er-alcance", tipo: "Recurso", k: "calculadora engagement er alcance interaccion formula" },
+  { t: "Calculadora de ER por seguidores", u: "/calculadoras/er-seguidores", tipo: "Recurso", k: "calculadora engagement er seguidores interaccion formula" },
+  { t: "Calculadora de crecimiento de seguidores", u: "/calculadoras/seguidores", tipo: "Recurso", k: "calculadora seguidores crecimiento redes sociales formula" },
+  { t: "Calculadora de guardados", u: "/calculadoras/guardados", tipo: "Recurso", k: "calculadora guardados tasa contenido redes formula" },
+  { t: "Calculadora de CAC", u: "/calculadoras/cac", tipo: "Recurso", k: "calculadora cac costo adquisicion cliente formula" },
+  { t: "Calculadora de LTV", u: "/calculadoras/ltv", tipo: "Recurso", k: "calculadora ltv lifetime value valor vida cliente formula" },
+  { t: "Calculadora de LTV/CAC", u: "/calculadoras/ltv-cac", tipo: "Recurso", k: "calculadora ltv cac relacion formula" },
+  { t: "Calculadora de ticket promedio", u: "/calculadoras/ticket", tipo: "Recurso", k: "calculadora ticket promedio aov valor pedido formula" },
+  { t: "Panel de crecimiento", u: "/panel-de-crecimiento", tipo: "Recurso", k: "panel crecimiento dashboard metricas payback roas equilibrio herramienta gadget" },
+  { t: "Planificar la inversión", u: "/planificar-inversion", tipo: "Recurso", k: "planificar inversion presupuesto punto de equilibrio tamano muestra herramienta gadget" },
+  { t: "Pruebas de campañas", u: "/pruebas-de-campanas", tipo: "Recurso", k: "prueba ab test significancia fatiga creativa herramienta gadget" },
+  { t: "Simulador de embudo", u: "/simulador-de-embudo", tipo: "Recurso", k: "simulador embudo funnel leads ventas herramienta gadget" },
+  { t: "Simulador de Google Ads", u: "/simulador-google-ads", tipo: "Recurso", k: "simulador google ads anuncios busqueda pmax demand gen herramienta gadget" },
+  { t: "Simulador de Meta Ads", u: "/simulador-meta-ads", tipo: "Recurso", k: "simulador meta ads facebook instagram anuncios reels stories herramienta gadget" },
+  { t: "Simulador de TikTok Ads", u: "/simulador-tiktok-ads", tipo: "Recurso", k: "simulador tiktok ads anuncios video herramienta gadget" },
+  { t: "Armador de nomenclaturas", u: "/armador-de-nomenclaturas", tipo: "Recurso", k: "nomenclatura nombres campanas naming convencion excel herramienta gadget" },
+  { t: "Constructor de UTM", u: "/constructor-de-utm", tipo: "Recurso", k: "utm parametros enlaces seguimiento herramienta gadget" },
+  { t: "Link de WhatsApp", u: "/link-de-whatsapp", tipo: "Recurso", k: "whatsapp link enlace mensaje wa.me herramienta gadget" },
+  { t: "Plan de medición", u: "/plan-de-medicion", tipo: "Recurso", k: "plan medicion eventos ga4 meta tiktok conversiones herramienta gadget" },
+  { t: "Checklist de píxel y API de conversiones", u: "/checklist-pixel-capi", tipo: "Recurso", k: "pixel capi api conversiones checklist deduplicacion herramienta gadget" },
   { t: "¿Qué es el CPA?", u: "/glosario-cpa", tipo: "Glosario", k: "cpa costo por adquisicion formula" },
   { t: "¿Qué es el CAC?", u: "/glosario-cac", tipo: "Glosario", k: "cac costo adquisicion cliente" },
   { t: "¿Qué es el LTV?", u: "/glosario-ltv", tipo: "Glosario", k: "ltv lifetime value valor vida cliente" },
@@ -434,7 +466,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261130d", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261201a", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };

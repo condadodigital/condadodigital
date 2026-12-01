@@ -28,6 +28,8 @@
   })();
 
   var tl = $("#calc-activa");
+  if (tl) {
+
   if (!tl) return;
   var ci = 0, vals = null, ob = null, usadas = {};
   var calcular = function () {
@@ -113,7 +115,9 @@
   });
   tl.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.type === "text") e.target.dispatchEvent(new Event("change", { bubbles: true })); });
   $(".tl-reset", tl).addEventListener("click", function () { elegir(ci, false); });
-  $(".tl-next", tl).addEventListener("click", function () { elegir((ci + 1) % CALC.length, true); });
+  var pagCalc = document.body.getAttribute("data-calc");
+  var urlCalc = window.cdCalcHref || function (x) { return "/calculadoras/" + x; };
+  $(".tl-next", tl).addEventListener("click", function () { var n = CALC[(ci + 1) % CALC.length].s; if (pagCalc) { location.href = urlCalc(n); return; } elegir((ci + 1) % CALC.length, true); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-calc], [data-ir-calc]");
     if (!a) return;
@@ -127,9 +131,10 @@
     if (i >= 0) { elegir(i, false); setTimeout(function () { tl.scrollIntoView({ block: "start" }); }, 60); return true; }
     return false;
   };
-  if (!desdeHash()) elegir(0, false);
-  window.addEventListener("hashchange", desdeHash);
+  if (pagCalc) elegir(Math.max(0, idx(pagCalc)), false); else if (!desdeHash()) elegir(0, false);
+  if (!pagCalc) window.addEventListener("hashchange", desdeHash);
 
+  }
   (function embudo() {
     var box = $("#embudo"); if (!box) return;
     var fi = 0, fv = [FU[0].ins.map(function (x) { return x[1]; }), FU[1].ins.map(function (x) { return x[1]; })], usado = {};
@@ -153,8 +158,8 @@
         return '<div class="fu-st"><div class="row"><span>' + esc(x[0]) + "<em>" + (x[2] ? "· " + x[2] : "") + "</em></span><b>" + fmt(x[1], false) + '</b></div><div class="fu-tr"><i style="width:' + Math.max(2, (x[1] > 0 ? Math.log10(x[1] + 1) / mx : 0) * 100).toFixed(1) + "%;background:linear-gradient(90deg," + c1 + "cc," + c1 + ')"></i></div></div>';
       }).join("") +
         '<div class="fu-st money"><div class="row"><span>Ingresos<em>· ' + dec(inv ? ing / inv : 0, 1) + "x lo invertido</em></span><b>" + fmt(ing, true) + '</b></div><div class="fu-tr"><i style="width:' + Math.max(2, Math.min(100, (inv ? ing / inv : 0) / 6 * 100)).toFixed(1) + '%"></i></div></div>' +
-        '<div class="fu-m"><small>Las métricas que salen de tu embudo (toca una para abrirla arriba en la calculadora)</small><div class="fu-chips">' +
-        M.map(function (m) { var t = m[2] === "$" ? fmt(m[1], true) : m[2] === "x" ? dec(m[1], 1) + "x" : dec(m[1], 2) + "%"; return '<a href="#' + MAP[m[0]] + '" data-ir-calc="' + MAP[m[0]] + '"><span>' + m[0] + "</span><b>" + t + "</b></a>"; }).join("") + "</div></div>";
+        '<div class="fu-m"><small>Las métricas que salen de tu embudo (toca una para abrirla ' + (tl ? 'arriba ' : '') + 'en la calculadora)</small><div class="fu-chips">' +
+        M.map(function (m) { var t = m[2] === "$" ? fmt(m[1], true) : m[2] === "x" ? dec(m[1], 1) + "x" : dec(m[1], 2) + "%"; return '<a href="' + (tl ? '#' + MAP[m[0]] : (window.cdCalcHref ? window.cdCalcHref(MAP[m[0]]) : '/calculadoras/' + MAP[m[0]])) + '" data-ir-calc="' + MAP[m[0]] + '"><span>' + m[0] + "</span><b>" + t + "</b></a>"; }).join("") + "</div></div>";
     };
     var muestra = function (x, v) { return x[5] === "$" ? fmt(v, true) : dec(v, 1) + "%"; };
     var entradas = function () {

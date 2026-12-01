@@ -5,4 +5,3 @@
 /servicios/:slug /:slug 301
 /recursos /calculadoras 301
 /recursos.html /calculadoras 301
-/calculadoras/:slug /calculadoras#:slug 301
