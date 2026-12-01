@@ -1312,3 +1312,6 @@ a.pf-sd:hover{background:#F0F2F5}
 @media (max-width:760px){.ab-vs{grid-template-columns:minmax(0,1fr)!important}
  .ux-pop{position:fixed;left:20px;right:20px;top:auto;bottom:20px;width:auto;max-width:none}}
 @media (max-width:900px){.gx-grid,.gx-grid.g3,.gx-sim-cta,.sx-ed{grid-template-columns:minmax(0,1fr)!important}}
+/* titular de los simuladores: la frase que rota se ajusta al ancho de su columna */
+.sxh .sxh-grid>div:first-child{container-type:inline-size}
+.sxh .pr-rot[style*="--rl"]{font-size:min(1em,calc(100cqi / (var(--rl) * .5)))}
