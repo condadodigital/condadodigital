@@ -16,7 +16,6 @@
 
 ## Contenido
 
-- [Condado Gadgets](https://www.condadodigital.cl/calculadoras): herramientas de marketing gratis: 20 calculadoras, simuladores de anuncios de Google, Meta y TikTok, panel de crecimiento, nomenclaturas, UTM y plan de medición (detalle en la sección «Condado Gadgets»)
 - [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 55 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
@@ -24,7 +23,7 @@
 
 ## Condado Gadgets
 
-- [Condado Gadgets](https://www.condadodigital.cl/calculadoras): índice de todas las herramientas de marketing gratis de Condado Digital
+- [Condado Gadgets](https://www.condadodigital.cl/calculadoras): índice de las herramientas de marketing gratis de Condado Digital: 20 calculadoras, simuladores de anuncios de Google, Meta y TikTok, panel de crecimiento, planificación, pruebas, nomenclaturas, UTM y plan de medición
 - [Calculadora de ROAS](https://www.condadodigital.cl/calculadoras/roas): Retorno de la inversión publicitaria (ingresos ÷ inversión), con ejemplo en pesos chilenos y cómo leer el resultado
 - [Calculadora de ROI](https://www.condadodigital.cl/calculadoras/roi): Retorno de la inversión ((ingresos − costos) ÷ costos), con ejemplo en pesos chilenos y cómo leer el resultado
 - [Calculadora de CPA](https://www.condadodigital.cl/calculadoras/cpa): Costo por adquisición (inversión ÷ conversiones), con ejemplo en pesos chilenos y cómo leer el resultado
