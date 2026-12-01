@@ -20,9 +20,8 @@ Cloudflare Pages publica **solo la carpeta `public/`** (directorio de salida: `p
 
 ## Cómo publicar
 - Cada push a `main` se publica solo en Cloudflare Pages (sin comando de build, directorio de salida `public`). En uno o dos minutos el cambio está en https://www.condadodigital.cl.
-- **Después de cada deploy, purga la caché** de la zona condadodigital.cl. Usa las variables de entorno `CLOUDFLARE_API_TOKEN` (token «claude-code-purga», con permisos solo para purgar la caché y leer Pages) y `CLOUDFLARE_ZONE_ID`, guardadas en `~/.zshrc` de tu equipo:
-  `curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}'`
-  Nunca escribas el token en archivos del repositorio, en commits ni en la salida de un comando.
+- **No hace falta purgar la caché después de un deploy.** Cloudflare no guarda en caché el HTML (se sirve siempre la versión recién publicada), y `styles.css`, `script.js`, `conde.js` y los módulos de página llevan la versión en `?v=`, así que una versión nueva es una URL nueva. Las imágenes, fuentes y SVG se renuevan cambiando el nombre del archivo (ver más abajo en esta sección).
+- **No uses credenciales guardadas en el equipo** (`~/.zshrc`, variables de entorno, llavero) para ninguna tarea del sitio: ni tokens de Cloudflare ni otros. Si una tarea parece necesitar purgar la caché o usar una credencial, detente y consúltalo con la responsable del sitio.
 - Cloudflare quita la extensión `.html`: los enlaces internos, canonical, schema y `sitemap.xml` usan URL sin extensión (por ejemplo, `/glosario`).
 - **`lastmod` del sitemap = `dateModified` de la página.** Cuando cambies el contenido de una página (texto, datos, FAQ, referencias o, en un listado, los elementos que muestra), sube su `dateModified` en el JSON-LD y pon esa misma fecha en su `<lastmod>`. Los cambios de plantilla (menú, pie, caja de autor, `?v=`, botones o enlaces «Véase también») no cambian ninguna de las dos fechas. Las páginas sin `dateModified` (inicio, landings, legales) solo cambian su `lastmod` cuando cambia su contenido.
 - `/recursos` ya no existe: redirige con 301 a `/calculadoras` (`_redirects`).
