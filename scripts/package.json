@@ -1,0 +1,12 @@
+{
+  "name": "condadodigital-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Verificaciones del sitio. No se publica: Cloudflare Pages solo sube public/.",
+  "scripts": {
+    "auditar": "node auditar-enlaces.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}
