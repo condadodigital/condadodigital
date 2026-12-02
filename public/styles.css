@@ -1612,22 +1612,27 @@ a.a-row:hover{color:#FFFFFF}
 .hx.hE{background-color:#020403!important;background-image:none!important;color:#FFFFFF}
 .hx.hE::after{content:none;background:none}
 /* las capas nuevas son los primeros <div>: .hE>div:first-of-type ya no es el contenido */
-.hx.hE>.hE-bg{position:absolute;inset:0;z-index:0;max-width:none;background:url('/img/hero-fibras-2400.webp') right bottom/cover no-repeat;animation:hEzoom 24s ease-in-out infinite alternate;pointer-events:none}
+.hx.hE>.hE-bg{position:absolute;inset:0;z-index:0;max-width:none;overflow:hidden;pointer-events:none}
+.hx.hE>.hE-bg>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right bottom;animation:hEzoom 24s ease-in-out infinite alternate}
 .hx.hE>.hE-sh{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,4,3,.96) 0%,rgba(2,4,3,.85) 34%,rgba(2,4,3,.25) 62%,rgba(2,4,3,0) 80%),linear-gradient(0deg,rgba(2,4,3,.55) 0%,rgba(2,4,3,0) 30%)}
 .hx.hE>div:not(.hE-bg):not(.hE-sh){position:relative;z-index:2;max-width:860px}
 .hx.hE>.hE-curva{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;z-index:2;display:block;pointer-events:none}
 @keyframes hEzoom{from{transform:scale(1)}to{transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){.hx.hE>.hE-bg{animation:none}}
+@media (prefers-reduced-motion:reduce){.hx.hE>.hE-bg>img{animation:none}}
 .hx.hE h1{color:#FFFFFF}
 .hx.hE .pg-em{color:#C8F169}
+/* trazo de resaltador de la palabra que rota: misma forma y posición, en verde de la marca */
+.hx.hE .pr-in>span .pg-em{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M6 22c14-6 38-9 74-10 46-1 92 1 140-1 30-1 52-3 66 0 8 2 10 9 4 13-10 6-44 6-84 7-56 1-112 3-158 2-22 0-36-2-42-6-5-3-4-3 0-5z' fill='%231E6B47'/%3E%3Cpath d='M22 31c40 2 90 1 150 0 40-1 80-1 108-3' stroke='%231E6B47' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")!important}
 .hx.hE .hx-sub{color:#C9D3CD}
 .hx.hE .hx-btn.gr{background:#C8F169;color:#05070A;box-shadow:0 14px 30px -14px rgba(200,241,105,.35)}
 .hx.hE .hx-btn.gr:hover{box-shadow:0 22px 40px -16px rgba(200,241,105,.35)}
 .hx.hE .hx-btn.gr::before{background:#FFFFFF}
 .hx.hE .hx-down{background:transparent;border:1px solid rgba(255,255,255,.35);color:#C8F169;z-index:3!important}
 @media (max-width:760px){
-  .hx.hE>.hE-bg{background-image:url('/img/hero-fibras-1200.webp');background-size:auto 70%;background-position:85% 100%;background-color:#020403}
+  /* mismo encuadre que el fondo anterior (alto 70 %, abajo, 85 % horizontal) */
+  .hx.hE>.hE-bg{background-color:#020403}
+  .hx.hE>.hE-bg>img{top:auto;bottom:0;height:70%;object-position:85% 100%}
   /* borde superior de la imagen: de #020403 sólido a transparente, para que no se note dónde empieza */
-  .hx.hE>.hE-bg::before{content:"";position:absolute;left:0;right:0;top:30%;height:22%;background:linear-gradient(180deg,#020403 0%,rgba(2,4,3,0) 100%)}
+  .hx.hE>.hE-bg::after{content:"";position:absolute;z-index:1;left:0;right:0;top:30%;height:22%;background:linear-gradient(180deg,#020403 0%,rgba(2,4,3,0) 100%)}
   .hx.hE>.hE-sh{background:linear-gradient(180deg,rgba(2,4,3,.92) 0%,rgba(2,4,3,.75) 55%,rgba(2,4,3,.15) 85%)}
 }
