@@ -1608,3 +1608,26 @@ a.a-row:hover{color:#FFFFFF}
 .sv-rot [aria-hidden] .k-it[data-w]::before{content:attr(data-w)}
 /* móvil: espacio bajo el pie para que el botón flotante de Conde (.ec-btn, 62 px + 14 px) no tape los últimos enlaces */
 @media (max-width:760px){body:not(.sin-conde) .k-foot{padding-bottom:100px!important}}
+/* ===== Portada: hero oscuro con fibras de luz (hero-oscuro) ===== */
+.hx.hE{background-color:#020403!important;background-image:none!important;color:#FFFFFF}
+.hx.hE::after{content:none;background:none}
+/* las capas nuevas son los primeros <div>: .hE>div:first-of-type ya no es el contenido */
+.hx.hE>.hE-bg{position:absolute;inset:0;z-index:0;max-width:none;background:url('/img/hero-fibras-2400.webp') right bottom/cover no-repeat;animation:hEzoom 24s ease-in-out infinite alternate;pointer-events:none}
+.hx.hE>.hE-sh{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,4,3,.96) 0%,rgba(2,4,3,.85) 34%,rgba(2,4,3,.25) 62%,rgba(2,4,3,0) 80%),linear-gradient(0deg,rgba(2,4,3,.55) 0%,rgba(2,4,3,0) 30%)}
+.hx.hE>div:not(.hE-bg):not(.hE-sh){position:relative;z-index:2;max-width:860px}
+.hx.hE>.hE-curva{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;z-index:2;display:block;pointer-events:none}
+@keyframes hEzoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.hx.hE>.hE-bg{animation:none}}
+.hx.hE h1{color:#FFFFFF}
+.hx.hE .pg-em{color:#C8F169}
+.hx.hE .hx-sub{color:#C9D3CD}
+.hx.hE .hx-btn.gr{background:#C8F169;color:#05070A;box-shadow:0 14px 30px -14px rgba(200,241,105,.35)}
+.hx.hE .hx-btn.gr:hover{box-shadow:0 22px 40px -16px rgba(200,241,105,.35)}
+.hx.hE .hx-btn.gr::before{background:#FFFFFF}
+.hx.hE .hx-down{background:transparent;border:1px solid rgba(255,255,255,.35);color:#C8F169;z-index:3!important}
+@media (max-width:760px){
+  .hx.hE>.hE-bg{background-image:url('/img/hero-fibras-1200.webp');background-size:auto 70%;background-position:85% 100%;background-color:#020403}
+  /* borde superior de la imagen: de #020403 sólido a transparente, para que no se note dónde empieza */
+  .hx.hE>.hE-bg::before{content:"";position:absolute;left:0;right:0;top:30%;height:22%;background:linear-gradient(180deg,#020403 0%,rgba(2,4,3,0) 100%)}
+  .hx.hE>.hE-sh{background:linear-gradient(180deg,rgba(2,4,3,.92) 0%,rgba(2,4,3,.75) 55%,rgba(2,4,3,.15) 85%)}
+}
