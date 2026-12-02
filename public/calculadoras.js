@@ -121,6 +121,7 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-calc], [data-ir-calc]");
     if (!a || a === document.body) return; // en /calculadoras/* el body lleva data-calc: no cancelar todos los clics
+    if (pagCalc && a.hasAttribute("href")) return;
     var i = idx(a.getAttribute("data-calc") || a.getAttribute("data-ir-calc"));
     if (i < 0) return;
     e.preventDefault(); elegir(i, true);
