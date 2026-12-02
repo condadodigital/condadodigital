@@ -446,6 +446,26 @@
     });
   })();
 
+  (function video() {
+    // Videos con portada: <button data-video="/img/x.mp4" data-video-titulo="…" data-video-ajuste="contain">
+    $$("[data-video]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var src = b.getAttribute("data-video");
+        var v = document.createElement("video");
+        v.src = src;
+        v.poster = b.querySelector("img") ? b.querySelector("img").getAttribute("src") : "";
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", "");
+        v.preload = "auto";
+        v.setAttribute("aria-label", b.getAttribute("data-video-titulo") || "Video de Condado Digital: dudas reales de pymes");
+        v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:" + (b.getAttribute("data-video-ajuste") || "cover") + ";background:#000";
+        b.replaceWith(v);
+        medir("video_reproducido", { video: src.split("/").pop().replace(/\.[^.]+$/, "") });
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        v.focus();
+      });
+    });
+  })();
+
   (function tactil() {
     var sel = "[data-toca]";
     document.addEventListener("click", function (e) {
@@ -466,7 +486,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261201e", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261201f", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };
