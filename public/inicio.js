@@ -55,23 +55,6 @@
     if (x) x.addEventListener("click", cerrar);
   })();
 
-  (function video() {
-    var b = $("[data-video]");
-    if (!b) return;
-    b.addEventListener("click", function () {
-      var v = document.createElement("video");
-      v.src = b.getAttribute("data-video");
-      v.poster = b.querySelector("img") ? b.querySelector("img").getAttribute("src") : "";
-      v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", "");
-      v.preload = "auto";
-      v.setAttribute("aria-label", "Video de Condado Digital: dudas reales de pymes");
-      v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000";
-      b.replaceWith(v);
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-      v.focus();
-    });
-  })();
-
   (function calculadora() {
     var cin = $("#cl-in"), cout = $("#cl-out");
     if (!cin || !cout) return;
