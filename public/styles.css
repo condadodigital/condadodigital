@@ -1606,3 +1606,5 @@ a.a-row:hover{color:#FFFFFF}
 .pg-lead a{color:#1E6B47;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pr-in .pg-em[data-w]::before{content:attr(data-w)}
 .sv-rot [aria-hidden] .k-it[data-w]::before{content:attr(data-w)}
+/* móvil: espacio bajo el pie para que el botón flotante de Conde (.ec-btn, 62 px + 14 px) no tape los últimos enlaces */
+@media (max-width:760px){body:not(.sin-conde) .k-foot{padding-bottom:100px!important}}
