@@ -11,6 +11,7 @@
   window.cdEsc = esc;
 
   const INDICE = [
+  { t: "Aprendizaje: cápsulas de marketing en un minuto", u: "/aprendizaje", tipo: "Recurso", k: "aprendizaje capsulas videos video publicidad pagada resultados contenido redes sociales sitio web seo pymes" },
   { t: "Condado Gadgets: calculadoras y herramientas de marketing", u: "/calculadoras", tipo: "Recurso", k: "condado gadgets herramientas calculadora roas roi cpa cpl cac cpc cpm cpv ctr cvr frecuencia hook rate hold rate engagement seguidores guardados ticket ltv ltv/cac simulador embudo metricas" },
   { t: "Calculadora de ROAS", u: "/calculadoras/roas", tipo: "Recurso", k: "calculadora roas retorno inversion publicitaria formula" },
   { t: "Calculadora de ROI", u: "/calculadoras/roi", tipo: "Recurso", k: "calculadora roi retorno inversion rentabilidad formula" },
@@ -458,6 +459,10 @@
         v.preload = "auto";
         v.setAttribute("aria-label", b.getAttribute("data-video-titulo") || "Video de Condado Digital: dudas reales de pymes");
         v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:" + (b.getAttribute("data-video-ajuste") || "cover") + ";background:#000";
+        v.setAttribute("data-cd-video", "");
+        v.addEventListener("play", function () {   // si había otro video sonando, se pausa
+          $$("video[data-cd-video]").forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+        });
         b.replaceWith(v);
         medir("video_reproducido", { video: src.split("/").pop().replace(/\.[^.]+$/, "") });
         var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -486,7 +491,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261201h", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261201i", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };

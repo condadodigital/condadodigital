@@ -18,6 +18,7 @@
 
 - [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 55 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
+- [Aprendizaje](https://www.condadodigital.cl/aprendizaje): cápsulas en video de 30 a 60 segundos con respuestas directas sobre publicidad pagada, resultados, contenido en redes y sitios web para pymes
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
 - [Preguntas frecuentes](https://www.condadodigital.cl/preguntas-frecuentes): respuestas breves sobre marketing digital
 
