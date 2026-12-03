@@ -1636,3 +1636,19 @@ a.a-row:hover{color:#FFFFFF}
   .hx.hE>.hE-bg::after{content:"";position:absolute;z-index:1;left:0;right:0;top:30%;height:22%;background:linear-gradient(180deg,#020403 0%,rgba(2,4,3,0) 100%)}
   .hx.hE>.hE-sh{background:linear-gradient(180deg,rgba(2,4,3,.92) 0%,rgba(2,4,3,.75) 55%,rgba(2,4,3,.15) 85%)}
 }
+/* ===== Portada #videos: cápsulas cortas (sin el scroll horizontal fijado de .k-hz-*) ===== */
+.cp-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.cp-card{display:flex;flex-direction:column;gap:14px;color:#0B1512;min-width:0}
+.cp-thumb{position:relative;display:block;aspect-ratio:9/16;border-radius:24px;overflow:hidden;color:#FFFFFF}
+.cp-guia{align-self:flex-start;color:#1E6B47;font-weight:700;font-size:15px;text-decoration:none;padding:4px 0;min-height:24px}
+.cp-guia:hover{text-decoration:underline;text-underline-offset:3px}
+.cp-mas{margin:34px 0 0;text-align:center}
+.cp-mas a{color:#1E6B47;font-weight:700;font-size:16px;text-decoration:none}
+.cp-mas a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .cp-in{padding:40px 20px!important}
+  /* carrusel con el dedo: se ve una tarjeta y media */
+  .cp-track{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:66%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}
+  .cp-track::-webkit-scrollbar{display:none}
+  .cp-card{scroll-snap-align:start}
+}
