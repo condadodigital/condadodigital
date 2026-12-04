@@ -39,8 +39,12 @@
   })();
 
   /* /calculadoras: cada tarjeta abre su calculadora en una ventana flotante (mismo código que /calculadoras/<x>) */
-  var dlg = null;
-  if (!$("#calc-activa") && $("#calc [data-calc]") && typeof HTMLDialogElement === "function" && $("#contenido")) {
+  /* La ventana se arma recién al primer clic en una tarjeta o al cargar con #<x> (no atrasa el primer pintado) */
+  var dlg = null, tl = $("#calc-activa"), montado = false, abrirTarjeta = null;
+  var esHub = !tl && !!$("#calc [data-calc]") && typeof HTMLDialogElement === "function" && !!$("#contenido");
+  var montar = function () {
+  if (montado) return; montado = true;
+  if (esHub) {
     dlg = document.createElement("dialog");
     dlg.className = "cl-dlg"; dlg.id = "calc-dlg";
     dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "calc-dlg-t");
@@ -52,9 +56,9 @@
       '<div class="tl-links"><a class="tl-gl" href="/glosario">Ver en el glosario →</a><button type="button" class="tl-next"></button></div>' +
       '<p class="tl-guia-p"><a class="tl-guia" data-gx-cta="ver_guia" href="/calculadoras/roas">Ver la guía completa de ROAS →</a></p></div></div></div>';
     $("#contenido").appendChild(dlg);
+    tl = $("#calc-activa");
   }
-  var tl = $("#calc-activa");
-  if (tl) {
+  if (!tl) return;
 
   var ci = 0, vals = null, ob = null, usadas = {};
   var urlCalc = window.cdCalcHref || function (x) { return "/calculadoras/" + x; };
@@ -210,16 +214,13 @@
       try { history.replaceState(history.state, "", "#" + CALC[n].s); } catch (e) {}
       mostrar(n);
     });
-    document.addEventListener("click", function (e) {
-      var a = e.target.closest("#calc [data-calc]");
-      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    abrirTarjeta = function (a, e) {
       var i = idx(a.getAttribute("data-calc"));
-      if (i < 0) return;
       e.preventDefault();
       origen = a;
       try { history.pushState({ cdCalc: CALC[i].s }, "", "#" + CALC[i].s); apilada = true; } catch (er) {}
       mostrar(i);
-    });
+    };
     elegir(0, false);
     if (hashCalc() >= 0) { try { history.replaceState({ cdCalc: CALC[hashCalc()].s }, "", location.href); } catch (e) {} sincronizar(); }
   } else {
@@ -241,8 +242,20 @@
   if (pagCalc) elegir(Math.max(0, idx(pagCalc)), false); else if (!desdeHash()) elegir(0, false);
   if (!pagCalc) window.addEventListener("hashchange", desdeHash);
   }
-
+  };
+  if (!esHub) montar();
+  else {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("#calc [data-calc]");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || idx(a.getAttribute("data-calc")) < 0) return;
+      montar(); abrirTarjeta(a, e);
+    });
+    var porHash = function () { if (montado) return; var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (er) {} if (idx(ANTES[h] || h) >= 0) montar(); };
+    window.addEventListener("hashchange", porHash);
+    window.addEventListener("popstate", porHash);
+    porHash();
   }
+
   (function embudo() {
     var box = $("#embudo"); if (!box) return;
     var fi = 0, fv = [FU[0].ins.map(function (x) { return x[1]; }), FU[1].ins.map(function (x) { return x[1]; })], usado = {};
