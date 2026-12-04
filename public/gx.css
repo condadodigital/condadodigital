@@ -1317,3 +1317,25 @@ a.pf-sd:hover{background:#F0F2F5}
 .sxh .pr-rot[style*="--rl"]{font-size:min(1em,calc(100cqi / (var(--rl) * .5)))}
 .gx-cv .cv-b .cv-dl{width:100%;justify-content:center;background:#1E6B47;border-color:#1E6B47;color:#fff}
 .gx-cv .cv-b .cv-legal{margin:10px 0 0;font-size:12.5px;color:#55635B;text-align:center}
+/* Simuladores: hero compacto para que el simulador asome sin scroll (a 1440×900 se ve la barra superior del panel) */
+.pg-hero.sxh-c{padding:36px 40px 30px}
+.pg-hero.sxh-c::after{height:60px}
+.sxh-c .pg-crumb{margin-bottom:14px}
+.sxh-c .pg-kick{margin-bottom:10px}
+.sxh-c .pg-h1{font-size:clamp(38px,3.7vw,54px);letter-spacing:-1.6px}
+@media (min-width:1001px){.sxh.sxh-c .sxh-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:32px}}
+.sx-simh .pg-h2{font-size:clamp(32px,3.2vw,46px)}
+.sxh-c .pg-lead{margin-top:16px}
+.sxh-c .sxh-chips{margin-top:16px}
+.sxh-c .gx-row{margin-top:18px!important}
+.sxh-c .sx-disc{margin-top:14px}
+.sxh-c .sxh-vis{padding:0;height:420px;align-items:flex-start}
+.sxh-c .sxh-phone{transform:rotate(2deg) scale(.68);transform-origin:50% 0}
+.sx-simsec{padding-top:28px}
+.sx-simh{margin-bottom:18px}
+.sx-pasos .sxs-h{margin:0 0 22px}
+.sx-pasos .sxf-grid{margin-top:14px}
+@media (max-width:1000px){.sxh-c .sxh-vis{display:none}}
+@media (max-width:760px){.pg-hero.sxh-c{padding:28px 20px 22px!important}
+.sxh-c .pg-h1{font-size:38px!important;letter-spacing:-1.2px!important}
+.sx-simsec{padding-top:20px}}
