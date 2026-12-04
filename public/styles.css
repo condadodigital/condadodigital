@@ -1690,3 +1690,33 @@ a.a-row:hover{color:#FFFFFF}
 @media (max-width:760px){.cp-mas{padding:0 64px}}
 /* Pie: 6 redes en dos filas parejas de 3 (en una sola fila no caben a 52 px en todos los anchos) */
 :has(> .k-fsoc){display:grid!important;grid-template-columns:repeat(3,52px);gap:12px}
+/* Simulador de embudo, escritorio: encabezado de #embudo al tamaño del H2 de #sim de los simuladores de anuncios, para que los modos y los primeros controles se vean sin scroll a 1440×900 */
+@media (min-width:761px){#embudo .fu-head{margin-bottom:22px}
+#embudo .fu-head .tl-k{margin-bottom:10px}
+#embudo .fu-head h2{font-size:clamp(32px,3.2vw,46px);line-height:1.05;letter-spacing:-1.5px}
+#embudo .fu-head p{margin-top:10px;font-size:17px;line-height:1.65}
+#embudo .fu-tabs{margin-bottom:24px}
+.sxh-c:has(+ #embudo){padding-bottom:16px}
+#embudo.fu{padding-top:20px!important}
+#embudo .fu-panel{padding:34px 46px}}
+/* Recuadro de confianza con el fundador (landings de servicio y /servicios) */
+.cf-box{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;align-items:center;padding:44px 48px;border-radius:28px;background:#0B1512;color:#FFFFFF}
+.cf-foto{display:block;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#1A2420}
+.cf-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 8%;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.cf-foto:hover img{transform:scale(1.04)}
+.cf-foto:focus-visible{outline:3px solid #C8F169;outline-offset:4px}
+.cf-txt .pg-kick{margin-bottom:12px;color:#C8F169}
+.cf-txt h2{margin:0;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:700;font-size:clamp(28px,2.8vw,38px);line-height:1.12;letter-spacing:-.8px}
+.cf-txt h2 a{color:#FFFFFF;text-decoration:underline;text-decoration-color:#C8F169;text-decoration-thickness:3px;text-underline-offset:5px}
+.cf-txt h2 a:hover{color:#C8F169}
+.cf-txt>p:not(.pg-kick){margin:16px 0 0;max-width:620px;font-size:17px;line-height:1.65;color:#D3DCD5}
+.cf-acc{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.cf-sec{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#FFFFFF;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.cf-sec:hover{text-decoration-color:#C8F169}
+.cf-sec:focus-visible,.cf-txt h2 a:focus-visible{outline:3px solid #C8F169;outline-offset:3px;border-radius:4px}
+@media (max-width:760px){.cf-box{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 22px;text-align:center;justify-items:center}
+.cf-foto{width:150px}
+.cf-txt h2{font-size:27px}
+.cf-txt>p:not(.pg-kick){font-size:16px}
+.cf-acc{flex-direction:column;gap:6px;margin-top:22px}
+.cf-acc .pg-btn{padding:14px 18px;font-size:15px}}
