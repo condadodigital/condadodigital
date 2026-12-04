@@ -1680,3 +1680,13 @@ a.a-row:hover{color:#FFFFFF}
 .cl-dlg .tl-top{padding-right:0}
 .cl-x{top:14px;right:14px}}
 @media (prefers-reduced-motion:reduce){.cl-dlg[open]{animation:none}}
+/* Móvil: el botón flotante de El Conde (62 px, a 14 px del borde) no debe tapar las flechas de las filas de servicios */
+@media (max-width:760px){#servicios .a-row{padding-right:52px!important}
+#servicios .a-arr{width:44px;height:44px;font-size:18px}}
+@media (max-width:360px){#servicios .a-row{gap:8px!important;padding-right:48px!important}
+#servicios .a-t{font-size:23px!important}}
+@media (min-width:761px){#servicios .a-row{padding-right:72px}}
+@media (max-width:760px){.ct-opt{margin-right:48px}}
+@media (max-width:760px){.cp-mas{padding:0 64px}}
+/* Pie: 6 redes en dos filas parejas de 3 (en una sola fila no caben a 52 px en todos los anchos) */
+:has(> .k-fsoc){display:grid!important;grid-template-columns:repeat(3,52px);gap:12px}

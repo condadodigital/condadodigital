@@ -250,11 +250,18 @@ if($('#utm-out')){$$('[data-t="utm"] .gx-in').forEach(function(i){i.addEventList
 /* ---------- WHATSAPP ---------- */
 function wa(){var cc=$('#wa-pais').value;var n=$('#wa-num').value.replace(/\D/g,'').replace(/^0+/,'');if(n.indexOf(cc)===0&&n.length>cc.length+8)n=n.slice(cc.length);
   var msg=$('#wa-msg').value.trim();var ref=slug($('#wa-ref').value);if(ref)msg+=(msg?' ':'')+'[ref: '+ref+']';
-  var link='https://wa.me/'+cc+n+(msg?'?text='+encodeURIComponent(msg):'');$('#wa-out').textContent=link;$('#wa-test').href=link;
-  var w=[];var L={56:9,51:9,57:10,52:10,54:10};if(n.length<L[cc]-1||n.length>L[cc]+1)w.push('El número tiene '+n.length+' dígitos; en '+$('#wa-pais').selectedOptions[0].text.split(' ')[0]+' un celular suele tener '+L[cc]+'. Revísalo.');
+  var L={56:9,51:9,57:10,52:10,54:10},pais=$('#wa-pais').selectedOptions[0].text.split(' ')[0];
+  /* «Probar» solo abre wa.me con un número válido escrito por la persona; nunca con el de ejemplo (9 1234 5678) */
+  var aviso=!n?'Escribe tu número para generar el enlace.':(cc+n==='56912345678'?'Ese es el número de ejemplo: escribe el tuyo.':(n.length<L[cc]-1||n.length>L[cc]+1?'El número tiene '+n.length+' dígitos; en '+pais+' un celular suele tener '+L[cc]+'. Revísalo.':''));
+  var link=aviso?'':'https://wa.me/'+cc+n+(msg?'?text='+encodeURIComponent(msg):'');
+  var t=$('#wa-test'),cp=$('#wa-copy');
+  $('#wa-out').textContent=link||'Tu enlace aparecerá aquí cuando escribas un número válido.';
+  if(link){t.href=link;t.removeAttribute('aria-disabled');t.removeAttribute('tabindex');}else{t.removeAttribute('href');t.setAttribute('aria-disabled','true');t.setAttribute('tabindex','-1');}
+  cp.disabled=!link;
+  var w=[];if(aviso)w.push(aviso);
   if(msg.length>300)w.push('El mensaje es largo: muchas personas lo borran antes de enviar. Apunta a una o dos frases.');
-  $('#wa-warn').innerHTML=w.length?'<div class="gx-note warn">'+w.map(esc).join('<br>')+'</div>':'';return link;}
-if($('#wa-out')){$$('[data-t="wa"] .gx-in').forEach(function(i){i.addEventListener('input',wa);});$('#wa-copy').addEventListener('click',function(){copy(wa(),this);});wa();}
+  $('#wa-warn').innerHTML=w.length?'<div class="gx-note warn" role="status">'+w.map(esc).join('<br>')+'</div>':'';return link;}
+if($('#wa-out')){$$('[data-t="wa"] .gx-in').forEach(function(i){i.addEventListener('input',wa);});$('#wa-copy').addEventListener('click',function(){var l=wa();if(l)copy(l,this);});wa();}
 
 /* ---------- PLAN DE MEDICIÓN ---------- */
 var PLAN={leads:[
@@ -371,4 +378,6 @@ if($('#ft-tbl')){ftDraw();$('#ft-add').addEventListener('click',function(){var l
 var HM={'#nomenclaturas':['impl','nom'],'#utm':['impl','utm'],'#whatsapp':['impl','wa'],'#plan-de-medicion':['impl','plan'],'#checklist':['impl','chk'],'#punto-de-equilibrio':['plan','pe'],'#cuanto-invertir':['plan','inv'],'#tamano-de-muestra':['plan','n'],'#prueba-ab':['test','ab'],'#fatiga':['test','fat']};
 function fromHash(){var m=HM[location.hash];if(m){openTab(m[0],m[1]);var s=$('[data-gx-tabs="'+m[0]+'"]');if(s)s.scrollIntoView();}}
 window.addEventListener('hashchange',fromHash);fromHash();
+/* el navegador salta solo al id del panel al cargar: se vuelve a dejar visible la barra de pestañas */
+if(HM[location.hash])window.addEventListener('load',function(){setTimeout(fromHash,0);});
 })();

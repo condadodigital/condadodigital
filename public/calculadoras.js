@@ -7,7 +7,8 @@
   var FU = [{n:'Embudo simple',ins:[['Inversión mensual en anuncios',2000000,0,20000000,50000,'$'],['Costo por mil impresiones (CPM)',1000,100,10000,50,'$'],['De cada 100 que ven el anuncio, cuántos hacen clic (CTR)',3,0.1,10,0.1,'%'],['De cada 100 clics, cuántos dejan sus datos',1,0.1,30,0.1,'%'],['De cada 100 leads, cuántos compran',15,0.5,100,0.5,'%'],['Ticket promedio por venta',50000,1000,1000000,1000,'$']]}, {n:'Embudo completo (tienda online)',ins:[['Inversión mensual en anuncios',2000000,0,20000000,50000,'$'],['Costo por mil impresiones (CPM)',2500,100,10000,50,'$'],['De cada 100 que ven el anuncio, cuántos hacen clic (CTR)',1.5,0.1,10,0.1,'%'],['De cada 100 clics, cuántos cargan la página (sesiones)',80,10,100,1,'%'],['De cada 100 sesiones, cuántos ven un producto',45,1,100,1,'%'],['De cada 100 que ven un producto, cuántos lo agregan al carrito',12,0.5,60,0.5,'%'],['De cada 100 carritos, cuántos inician el pago',55,1,100,1,'%'],['De cada 100 pagos iniciados, cuántos compran',60,1,100,1,'%'],['Ticket promedio por compra',35000,1000,1000000,1000,'$']]}];
   var GL = { cpc: "/glosario-cpc", cpm: "/glosario-cpm", cpl: "/glosario-cpl", cpa: "/glosario-cpa", ctr: "/glosario-ctr", cvr: "/glosario-cvr", cac: "/glosario-cac", ltv: "/glosario-ltv",
     roas: "/glosario#roas", roi: "/glosario#roi", cpv: "/glosario#cpv", frecuencia: "/glosario#frecuencia", "hook-rate": "/glosario#hook-rate", "hold-rate": "/glosario#hold-rate",
-    "er-alcance": "/glosario#tasa-de-interaccion-o-engagement", "er-seguidores": "/glosario#tasa-de-interaccion-o-engagement", ticket: "/glosario#ticket-promedio", "ltv-cac": "/glosario#ltv-cac" };
+    "er-alcance": "/glosario#tasa-de-interaccion-o-engagement", "er-seguidores": "/glosario#tasa-de-interaccion-o-engagement", ticket: "/glosario#ticket-promedio", "ltv-cac": "/glosario#ltv-cac", guardados: "/glosario#tasa-de-interaccion-o-engagement" };
+  var GLT = { guardados: "Ver tasa de interacción en el glosario →" };   /* texto del enlace cuando no es el término exacto */
   var ANTES = { engagement: "er-alcance", "er-seg": "er-seguidores", "crec-seg": "seguidores", "tasa-guardado": "guardados" };
   var GRUPOS = ["¿Gano plata?", "¿Cuánto me cuesta?", "¿Funciona mi anuncio?", "¿Engancha mi contenido?", "¿Cuánto vale un cliente?"];
   var NF = {}, nf = function (d) { return NF[d] || (NF[d] = new Intl.NumberFormat("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true })); };
@@ -114,7 +115,7 @@
     $(".tl-res small", tl).textContent = "Tu " + c.n;
     $(".tl-mean", tl).innerHTML = "<b>Qué significa:</b> " + esc(c.m);
     var gl = $(".tl-gl", tl);
-    if (GL[c.s]) { gl.hidden = false; gl.href = GL[c.s]; } else gl.hidden = true;
+    if (gl) { if (GL[c.s]) { gl.hidden = false; gl.href = GL[c.s]; gl.textContent = GLT[c.s] || "Ver en el glosario →"; } else gl.hidden = true; }
     var nx = (ci + 1) % CALC.length;
     $(".tl-next", tl).textContent = "Siguiente: " + CALC[nx].n + " →";
     if (!dlg) $$("#calc [data-calc]").forEach(function (x) { x.classList.toggle("sel", x.getAttribute("data-calc") === c.s); });

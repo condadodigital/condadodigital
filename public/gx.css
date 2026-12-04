@@ -1340,3 +1340,7 @@ a.pf-sd:hover{background:#F0F2F5}
 .sxh-c .pg-h1{font-size:38px!important;letter-spacing:-1.2px!important}
 .sx-simsec{padding-top:20px}}
 #sx-app:empty{min-height:1000px}
+.gx-tool[id]{scroll-margin-top:12px}
+.gx-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+/* Móvil: las flechas de las tarjetas no deben quedar bajo el botón flotante de El Conde */
+@media (max-width:640px){.gx-cards{padding-right:48px}}
