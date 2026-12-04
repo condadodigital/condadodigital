@@ -1339,3 +1339,4 @@ a.pf-sd:hover{background:#F0F2F5}
 @media (max-width:760px){.pg-hero.sxh-c{padding:28px 20px 22px!important}
 .sxh-c .pg-h1{font-size:38px!important;letter-spacing:-1.2px!important}
 .sx-simsec{padding-top:20px}}
+#sx-app:empty{min-height:1000px}
