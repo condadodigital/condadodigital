@@ -17,14 +17,28 @@
       });
       vacio.hidden = n > 0;
     };
+    var slug = function (t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+    var activar = function (b) {
+      cat = b.getAttribute("data-cat");
+      chips.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      filtrar();
+    };
+    var desdeHash = function () {
+      var h = slug(decodeURIComponent(location.hash.slice(1))), b = null;
+      chips.forEach(function (x) { if (x.getAttribute("data-cat") !== "todas" && slug(x.getAttribute("data-cat")) === h) b = x; });
+      activar(b || chips[0]);
+      return b;
+    };
     chips.forEach(function (b) {
       b.addEventListener("click", function () {
-        cat = b.getAttribute("data-cat");
-        chips.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
-        filtrar();
+        activar(b);
+        var c = b.getAttribute("data-cat");
+        history.replaceState(history.state, "", location.pathname + location.search + (c === "todas" ? "" : "#" + slug(c)));
       });
     });
     if (q) q.addEventListener("input", filtrar);
+    if (location.hash && desdeHash() && chips[0].scrollIntoView) chips[0].parentNode.scrollIntoView({ block: "start" });
+    window.addEventListener("hashchange", function () { if (desdeHash()) chips[0].parentNode.scrollIntoView({ block: "start" }); });
     var tactil = window.matchMedia("(hover: none)");
     grid.addEventListener("click", function (e) {
       var c = e.target.closest(".ef"); if (!c || !tactil.matches) return;

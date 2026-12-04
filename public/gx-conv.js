@@ -3,16 +3,19 @@
   "use strict";
   window.dataLayer = window.dataLayer || [];
   var gadget = document.body.getAttribute("data-gadget") || location.pathname.replace(/^\/|\.html$/g, "") || "calculadoras";
-  var medir = function (evento, datos) { var o = { event: evento, gadget: gadget }; for (var k in datos || {}) o[k] = datos[k]; window.dataLayer.push(o); };
+  /* En /calculadoras, la ventana flotante pone window.cdGxGadget = "calculadoras/<x>" mientras está abierta:
+     los eventos salen con el mismo nombre que en la página /calculadoras/<x>. */
+  var actual = function () { return window.cdGxGadget || gadget; };
+  var medir = function (evento, datos) { var o = { event: evento, gadget: actual() }; for (var k in datos || {}) o[k] = datos[k]; window.dataLayer.push(o); };
   window.cdGxMedir = medir;
 
-  /* 1. Primer uso real de la herramienta (una vez por página) */
-  var usado = false;
-  var zonaCv = function (el) { return el.closest(".gx-cv, header, footer, nav, .k-head, .gx-hub"); };
+  /* 1. Primer uso real de la herramienta (una vez por página; en la ventana de /calculadoras, una vez por calculadora) */
+  var usados = {};
+  var zonaCv = function (el) { return el.closest(".gx-cv, header, footer, nav, .k-head, .gx-hub, .cl-x"); };
   var marcarUso = function (e) {
-    if (usado || !e.target.closest("#contenido") || zonaCv(e.target)) return;
+    if (usados[actual()] || !e.target.closest("#contenido") || zonaCv(e.target)) return;
     if (!e.target.closest("input, select, textarea, button, [role=tab], [role=button]")) return;
-    usado = true;
+    usados[actual()] = true;
     medir("gadget_usado", { accion: e.type });
   };
   document.addEventListener("input", marcarUso, true);

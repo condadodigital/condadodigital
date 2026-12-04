@@ -11,13 +11,19 @@
 //      document) anota si quedó cancelado y luego lo cancela para no salir de la página;
 //   b) ERROR si el clic quedó cancelado, salvo lo que abre algo a propósito, que se verifica:
 //      .abrir-contacto (modal), .abrir-cookies (preferencias), [data-copiar]/[data-compartir],
-//      [data-ir-calc] y [data-calc] de #calc en /calculadoras (cambian la calculadora),
+//      [data-ir-calc] (cambia la calculadora), las tarjetas [data-calc] de #calc en /calculadoras (abren la
+//      ventana flotante de la calculadora: se verifica que abra la correcta y se cierra con Esc),
 //      «Cambiar» del simulador de Meta ([data-go-set], cambia el nivel), pestañas de letra del glosario (filtran) y tarjetas de la Enciclopedia en pantalla táctil
 //      (el primer toque la destapa y el segundo debe navegar);
 //   c) que nada tape el enlace (elementFromPoint en su centro), con el banner de cookies cerrado y abierto;
-//   d) que cada href interno responda 200 y que cada #ancla exista (o que el JS abra su pestaña);
+//   d) que cada href interno responda 200 y que cada #ancla exista (o que el JS abra su pestaña o, en /enciclopedia, active ese filtro);
 //   e) que botones, pestañas, sliders, campos y selectores de #contenido hagan algo;
 //   f) errores de consola y desborde horizontal a 390 px.
+//   g) la ventana de calculadoras de /calculadoras (probarVentanaCalc), a 1440 y 390 px: cada una de las 20
+//      tarjetas abre su calculadora (role="dialog", aria-modal, URL #<x>, foco dentro y atrapado con Tab),
+//      se cierra con la X, clic fuera (1440), Esc y atrás (el foco vuelve a la tarjeta y se quita el #),
+//      /calculadoras#<x> la abre directo, nada desborda, «Ver la guía completa de <nombre>» mide al menos 44 px
+//      y su clic lleva a /calculadoras/<x> (navegación real) y mide gadget_cta_click con cta "ver_guia".
 // Escribe scripts/reporte-enlaces.md y .json y sale con código 1 si hay errores.
 
 import { chromium } from 'playwright-core';
@@ -267,6 +273,14 @@ async function probarEnlaces(ctx, url, vp, mob) {
       if (exc === 'cookies' && !d.ck) err(url, vp, nom, 'no abrió las preferencias de cookies');
       if (exc === 'copiar' && !(d.mut > antes.mut || d.dl > antes.dl || d.acc > antes.acc)) err(url, vp, nom, 'no copió ni compartió');
       if (exc === 'calc' && d.calc === antes.calc && d.hash === antes.hash) err(url, vp, nom, 'no cambió la calculadora');
+      if (exc === 'calc' && d.dlg) {                        // /calculadoras: la tarjeta abre la ventana flotante
+        const ok = await p.evaluate(id => { const a = document.querySelector(`[data-aud="${id}"]`), s = a.getAttribute('data-calc'), v = document.querySelector('#calc-dlg[open]');
+          return !!v && location.hash === '#' + s && v.querySelector('.tl-guia').getAttribute('href') === '/calculadoras/' + s; }, l.id);
+        if (!ok) err(url, vp, nom, 'no abrió la ventana de su calculadora');
+        await p.keyboard.press('Escape'); await espera(250);
+        if (await p.evaluate(() => !!document.querySelector('#calc-dlg[open]') || !!location.hash)) err(url, vp, nom, 'Esc no cerró la ventana de la calculadora');
+        else continue;
+      }
       if (exc === 'nivel' && d.sim === antes.sim) err(url, vp, nom, 'no cambió el nivel del simulador');
       if (exc === 'letra') {
         const ok = await p.evaluate(id => { const a = document.querySelector(`[data-aud="${id}"]`); return a.classList.contains('on') && location.hash === a.getAttribute('href'); }, l.id);
@@ -379,6 +393,8 @@ async function probarDestinos(ctx, urls) {
     const ok = await p.evaluate(f => {
       if (document.getElementById(f)) return true;
       if ([...document.querySelectorAll('[aria-selected="true"]')].some(t => [t.dataset.t, t.id, t.getAttribute('aria-controls')].includes(f))) return true;
+      const slug = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if ([...document.querySelectorAll('.pg-chip[data-cat][aria-pressed="true"]')].some(t => slug(t.dataset.cat) === f)) return true;   // filtro por hash de /enciclopedia
       const lista = [...document.querySelectorAll('[role=tablist]')].find(l => { const t = l.getBoundingClientRect().top; return l.querySelector('[aria-selected="true"]') && t > -8 && t < 200; });
       return !!lista && scrollY > 0;
     }, frag);
@@ -386,6 +402,79 @@ async function probarDestinos(ctx, urls) {
   }
   await p.close();
   return todos.size;
+}
+
+// g) Ventana flotante de /calculadoras: abrir y cerrar las 20 calculadoras y seguir «Ver la guía completa»
+async function probarVentanaCalc(ctx, vp, mob) {
+  const U = '/calculadoras';
+  let p = await abrir(ctx, U, 'cerrado');
+  const tarjetas = await p.evaluate(() => [...document.querySelectorAll('#calc [data-calc]')].map(a => [a.getAttribute('data-calc'), a.querySelector('b').textContent.trim(), a.getAttribute('href')]));
+  if (tarjetas.length !== 20) err(U, vp, '(ventana)', `hay ${tarjetas.length} tarjetas y no 20`);
+  const metodos = mob ? ['x', 'esc', 'atras'] : ['x', 'fuera', 'esc', 'atras'];
+  const estadoV = s => p.evaluate(s => {
+    const v = document.querySelector('#calc-dlg'), g = v && v.querySelector('.tl-guia'), act = document.activeElement;
+    return v ? { open: v.open, role: v.getAttribute('role'), modal: v.getAttribute('aria-modal'), hash: location.hash, path: location.pathname,
+      titulo: (v.querySelector('.tl-h') || {}).textContent || '', guia: g && g.getAttribute('href'), gtxt: g && g.textContent, galto: g ? g.offsetHeight : 0,
+      dentro: v.contains(act), tarjeta: act && act.getAttribute('data-calc') === s, desb: v.open && (v.scrollWidth > v.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth),
+      ov: document.documentElement.style.overflow } : null; }, s);
+  let k = 0;
+  for (const [s, nom, href] of tarjetas) {
+    const tag = `ventana ${nom}`;
+    if (href !== '/calculadoras/' + s) err(U, vp, tag, `la tarjeta lleva a ${href} y no a /calculadoras/${s}`);
+    const m = metodos[k++ % metodos.length];
+    const card = p.locator(`#calc [data-calc="${s}"]`);
+    await card.scrollIntoViewIfNeeded();
+    if (mob) await card.tap(); else await card.click();
+    await espera(450);
+    const a = await estadoV(s);
+    if (!a || !a.open) { err(U, vp, tag, 'la tarjeta no abrió la ventana'); await p.close(); p = await abrir(ctx, U, 'cerrado'); continue; }
+    if (a.role !== 'dialog' || a.modal !== 'true') err(U, vp, tag, 'falta role="dialog" o aria-modal="true"');
+    if (a.hash !== '#' + s) err(U, vp, tag, `la URL queda en ${a.hash || '(sin #)'} y no en #${s}`);
+    if (!a.titulo.startsWith(nom)) err(U, vp, tag, `abrió «${a.titulo}»`);
+    if (a.guia !== '/calculadoras/' + s) err(U, vp, tag, `«Ver la guía completa» lleva a ${a.guia}`);
+    if (a.gtxt !== `Ver la guía completa de ${nom} →`) err(U, vp, tag, `el enlace de la guía dice «${a.gtxt}»`);
+    if (a.galto < 44) err(U, vp, tag, `el enlace de la guía mide ${a.galto}px de alto (mínimo 44)`);
+    if (!a.dentro) err(U, vp, tag, 'el foco no quedó dentro de la ventana');
+    if (a.desb) err(U, vp, tag, 'la ventana desborda');
+    if (a.ov !== 'hidden') err(U, vp, tag, 'la página de fondo no queda bloqueada');
+    for (let i = 0; i < 30; i++) await p.keyboard.press('Tab');
+    if (!(await p.evaluate(() => document.querySelector('#calc-dlg').contains(document.activeElement)))) err(U, vp, tag, 'el foco se escapa de la ventana con Tab');
+    if (m === 'x') { const x = p.locator('#calc-dlg .cl-x'); if (mob) await x.tap(); else await x.click(); }
+    if (m === 'fuera') await p.mouse.click(6, 450);
+    if (m === 'esc') await p.keyboard.press('Escape');
+    if (m === 'atras') await p.goBack();
+    await espera(300);
+    const b = await estadoV(s);
+    const como = { x: 'la X', fuera: 'clic fuera', esc: 'Esc', atras: 'el botón atrás' }[m];
+    if (b.open) err(U, vp, tag, `no se cerró con ${como}`);
+    else {
+      if (b.hash || b.path !== U) err(U, vp, tag, `al cerrar con ${como} la URL queda en ${b.path}${b.hash}`);
+      if (!b.tarjeta) err(U, vp, tag, `al cerrar con ${como} el foco no vuelve a la tarjeta`);
+      if (b.ov) err(U, vp, tag, `al cerrar con ${como} la página sigue bloqueada`);
+    }
+  }
+  for (const e of new Set(p.__errs)) err(U, vp, '(consola, ventana)', e.slice(0, 160));
+  await p.close();
+  for (const [s, nom] of tarjetas) {                   // /calculadoras#<x> abre directo; la guía navega de verdad
+    const c = await ctx.newPage(); c.__errs = [];
+    c.on('pageerror', e => c.__errs.push(e.message)); c.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_/.test(m.text())) c.__errs.push(m.text()); });
+    await c.addInitScript(cs => { try { localStorage.setItem('cd_consentimiento', cs); } catch {} }, CONSENT);
+    await c.goto(BASE + U + '#' + s, { waitUntil: 'load' }); await espera(300);
+    if (!(await c.evaluate(() => !!document.querySelector('#calc-dlg[open]')))) { err(U, vp, `${U}#${s}`, 'no abre la ventana al cargar'); await c.close(); continue; }
+    const g = c.locator('#calc-dlg .tl-guia');
+    const [resp] = await Promise.all([c.waitForNavigation({ timeout: 8000 }).catch(() => null), mob ? g.tap() : g.click()]);
+    const fin = new URL(c.url());
+    const ev = await c.evaluate(() => document.body.getAttribute('data-calc'));
+    if (fin.pathname !== '/calculadoras/' + s || ev !== s) err(U, vp, `Ver la guía completa de ${nom}`, `lleva a ${fin.pathname}`);
+    else if (!resp || resp.status() !== 200) err(U, vp, `Ver la guía completa de ${nom}`, `responde ${resp ? resp.status() : 'sin respuesta'}`);
+    for (const e of new Set(c.__errs)) err(U, vp, `(consola, ${U}#${s})`, e.slice(0, 160));
+    await c.close();
+  }
+  // medición: el clic en la guía manda gadget_cta_click con cta "ver_guia" y el nombre de la calculadora
+  const c = await ctx.newPage(); await c.goto(BASE + U + '#roas', { waitUntil: 'load' }); await espera(300);
+  const evs = await c.evaluate(() => { const g = document.querySelector('#calc-dlg .tl-guia'); g.addEventListener('click', e => e.preventDefault(), { once: true }); g.click(); return (window.dataLayer || []).filter(e => e.event === 'gadget_cta_click'); });
+  if (!evs.some(e => e.cta === 'ver_guia' && e.gadget === 'calculadoras/roas')) err(U, vp, 'Ver la guía completa de ROAS', 'no mide gadget_cta_click con cta "ver_guia" y gadget "calculadoras/roas"');
+  await c.close();
 }
 
 // Pruebas fijas de /calculadoras/roi (navegación real, sin cancelar clics)
@@ -459,6 +548,12 @@ const ctx = await contexto(false);
 console.log('Revisando destinos internos y anclas…');
 const nDest = await probarDestinos(ctx, urls);
 if (!SOLO || SOLO.split(',').includes('/calculadoras/roi')) { const cm = await contexto(true); await probarRoi(ctx, cm); await cm.close(); }
+if (!SOLO || SOLO.split(',').includes('/calculadoras')) {
+  console.log('Revisando la ventana de calculadoras de /calculadoras…');
+  const cm = await contexto(true);
+  for (const [c, vp, mob] of [[ctx, '1440', false], [cm, '390', true]]) { try { await probarVentanaCalc(c, vp, mob); } catch (e) { err('/calculadoras', vp, '(ventana)', 'falló la prueba: ' + e.message.split('\n')[0]); } }
+  await cm.close();
+}
 await ctx.close(); await navegador.close(); if (srv) srv.close();
 
 const esc = s => String(s).replace(/\|/g, '\\|');

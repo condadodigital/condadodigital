@@ -7,13 +7,25 @@
   var FU = [{n:'Embudo simple',ins:[['Inversión mensual en anuncios',2000000,0,20000000,50000,'$'],['Costo por mil impresiones (CPM)',1000,100,10000,50,'$'],['De cada 100 que ven el anuncio, cuántos hacen clic (CTR)',3,0.1,10,0.1,'%'],['De cada 100 clics, cuántos dejan sus datos',1,0.1,30,0.1,'%'],['De cada 100 leads, cuántos compran',15,0.5,100,0.5,'%'],['Ticket promedio por venta',50000,1000,1000000,1000,'$']]}, {n:'Embudo completo (tienda online)',ins:[['Inversión mensual en anuncios',2000000,0,20000000,50000,'$'],['Costo por mil impresiones (CPM)',2500,100,10000,50,'$'],['De cada 100 que ven el anuncio, cuántos hacen clic (CTR)',1.5,0.1,10,0.1,'%'],['De cada 100 clics, cuántos cargan la página (sesiones)',80,10,100,1,'%'],['De cada 100 sesiones, cuántos ven un producto',45,1,100,1,'%'],['De cada 100 que ven un producto, cuántos lo agregan al carrito',12,0.5,60,0.5,'%'],['De cada 100 carritos, cuántos inician el pago',55,1,100,1,'%'],['De cada 100 pagos iniciados, cuántos compran',60,1,100,1,'%'],['Ticket promedio por compra',35000,1000,1000000,1000,'$']]}];
   var GL = { cpc: "/glosario-cpc", cpm: "/glosario-cpm", cpl: "/glosario-cpl", cpa: "/glosario-cpa", ctr: "/glosario-ctr", cvr: "/glosario-cvr", cac: "/glosario-cac", ltv: "/glosario-ltv",
     roas: "/glosario#roas", roi: "/glosario#roi", cpv: "/glosario#cpv", frecuencia: "/glosario#frecuencia", "hook-rate": "/glosario#hook-rate", "hold-rate": "/glosario#hold-rate",
-    "er-alcance": "/glosario#tasa-de-interaccion-o-engagement", "er-seguidores": "/glosario#tasa-de-interaccion-o-engagement", ticket: "/glosario#ticket-promedio", "ltv-cac": "/glosario#ltv-cac" };
+    "er-alcance": "/glosario#tasa-de-interaccion-o-engagement", "er-seguidores": "/glosario#tasa-de-interaccion-o-engagement", ticket: "/glosario#ticket-promedio", "ltv-cac": "/glosario#ltv-cac", guardados: "/glosario#tasa-de-interaccion-o-engagement" };
+  var GLT = { guardados: "Ver tasa de interacción en el glosario →" };   /* texto del enlace cuando no es el término exacto */
   var ANTES = { engagement: "er-alcance", "er-seg": "er-seguidores", "crec-seg": "seguidores", "tasa-guardado": "guardados" };
   var GRUPOS = ["¿Gano plata?", "¿Cuánto me cuesta?", "¿Funciona mi anuncio?", "¿Engancha mi contenido?", "¿Cuánto vale un cliente?"];
-  var fmt = function (n, m) { var r = Math.round(n); return (r < 0 ? "-" : "") + (m ? "$" : "") + Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
-  var dec = function (n, d) { return n.toFixed(d).replace(".", ","); };
-  var parse = function (t) { var x = String(t).replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, ""); return Number(x) || 0; };
+  var NF = {}, nf = function (d) { return NF[d] || (NF[d] = new Intl.NumberFormat("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true })); };
+  var fmt = function (n, m) { var r = Math.round(n); return (r < 0 ? "-" : "") + (m ? "$" : "") + nf(0).format(Math.abs(r)); };
+  var dec = function (n, d) { var t = nf(d).format(Math.abs(n)); return (n < 0 && /[1-9]/.test(t) ? "-" : "") + t; };
+  var TOPE = 999999999999;
+  var parse = function (t) { var x = String(t).replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, ""); var n = Number(x); return isFinite(n) && n > 0 ? Math.min(n, TOPE) : 0; };
   var isP = function (x) { return /%/.test(x.lab); };
+  /* Barrita: % de 0 a 100 (lineal); montos hasta 1.000 millones y cantidades hasta 10 millones con escala cúbica
+     (así los valores chicos siguen siendo fáciles de mover); campos chicos (compras por año, años) quedan lineales. */
+  var tipo = function (x) { return isP(x) ? "pct" : x.m ? "din" : x.mx <= 100 ? "chico" : "cant"; };
+  var tope = function (x) { var t = tipo(x); return t === "pct" ? 100 : t === "din" ? 1000000000 : t === "cant" ? 10000000 : x.mx; };
+  var cubica = function (x) { var t = tipo(x); return t === "din" || t === "cant"; };
+  var redondo = function (v) { if (v < 10) return Math.round(v); var p = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.round(v / p) * p; };
+  var aBarra = function (x, v) { var mx = tope(x); v = Math.max(0, Math.min(v, mx)); return cubica(x) ? Math.round(Math.cbrt(v / mx) * 1000) : v; };
+  var deBarra = function (x, p) { return cubica(x) ? redondo(tope(x) * Math.pow(Number(p) / 1000, 3)) : Number(p); };
+  var enCampo = function (x, v) { var r = Math.round(v * 100) / 100; return r % 1 === 0 ? fmt(r, false) : dec(r, Math.round(r * 100) % 10 ? 2 : 1); };
   var idx = function (s) { for (var i = 0; i < CALC.length; i++) if (CALC[i].s === s) return i; return -1; };
 
   (function filtros() {
@@ -27,37 +39,63 @@
     });
   })();
 
-  var tl = $("#calc-activa");
-  if (tl) {
-
+  /* /calculadoras: cada tarjeta abre su calculadora en una ventana flotante (mismo código que /calculadoras/<x>) */
+  /* La ventana se arma recién al primer clic en una tarjeta o al cargar con #<x> (no atrasa el primer pintado) */
+  var dlg = null, tl = $("#calc-activa"), montado = false, abrirTarjeta = null;
+  var esHub = !tl && !!$("#calc [data-calc]") && typeof HTMLDialogElement === "function" && !!$("#contenido");
+  var montar = function () {
+  if (montado) return; montado = true;
+  if (esHub) {
+    dlg = document.createElement("dialog");
+    dlg.className = "cl-dlg"; dlg.id = "calc-dlg";
+    dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "calc-dlg-t");
+    dlg.innerHTML = '<div class="tl" id="calc-activa"><button type="button" class="cl-x" aria-label="Cerrar calculadora">×</button>' +
+      '<div class="tl-top"><div><p class="tl-k"></p><h2 class="tl-h" id="calc-dlg-t" tabindex="-1"></h2></div><button type="button" class="tl-reset">Reiniciar</button></div>' +
+      '<div class="tl-grid"><div><div class="tl-ins"></div><div class="tl-fx"><small>La fórmula con tus números</small><p></p><b></b></div>' +
+      '<div class="tl-obj"><div class="row"><label></label><b class="tl-obj-v"></b></div><input type="range" class="tl-obj-r" min="0" step="0.5" aria-label="Tu objetivo"><div class="tl-bar"><i></i><u></u></div><div class="tl-axis"><span>0</span><span>objetivo <span class="tl-obj-v"></span></span><span>el doble</span></div></div>' +
+      '</div><div><div class="tl-res"><small></small><b></b><p></p></div><p class="tl-mean"></p>' +
+      '<div class="tl-links"><a class="tl-gl" href="/glosario">Ver en el glosario →</a><button type="button" class="tl-next"></button></div>' +
+      '<p class="tl-guia-p"><a class="tl-guia" data-gx-cta="ver_guia" href="/calculadoras/roas">Ver la guía completa de ROAS →</a></p></div></div></div>';
+    $("#contenido").appendChild(dlg);
+    tl = $("#calc-activa");
+  }
   if (!tl) return;
+
   var ci = 0, vals = null, ob = null, usadas = {};
+  var urlCalc = window.cdCalcHref || function (x) { return "/calculadoras/" + x; };
   var calcular = function () {
     var c = CALC[ci], a = vals[0], b = vals[1], r = 0, cuenta = "";
-    var F = function (k) { return isP(c.in[k]) ? vals[k] + "%" : fmt(vals[k], c.in[k].m); };
-    if (c.op === "div") { r = b ? a / b : 0; cuenta = F(0) + " ÷ " + F(1); }
-    else if (c.op === "mil") { r = b ? a / b * 1000 : 0; cuenta = F(0) + " ÷ " + F(1) + " × 1.000"; }
-    else if (c.op === "pct") { r = b ? a / b * 100 : 0; cuenta = F(0) + " ÷ " + F(1) + " × 100"; }
-    else if (c.op === "roi") { r = b ? (a - b) / b * 100 : 0; cuenta = "(" + F(0) + " − " + F(1) + ") ÷ " + F(1) + " × 100"; }
-    else if (c.op === "grow") { r = vals[2] ? (a - b) / vals[2] * 100 : 0; cuenta = "(" + F(0) + " − " + F(1) + ") ÷ " + F(2) + " × 100"; }
-    else if (c.op === "cac") { r = vals[2] ? (a + b) / vals[2] : 0; cuenta = "(" + F(0) + " + " + F(1) + ") ÷ " + F(2); }
+    var F = function (k) { var x = c.in[k]; return isP(x) ? enCampo(x, vals[k]) + "%" : (x.m ? "$" : "") + enCampo(x, vals[k]); };
+    var dv = { div: 1, mil: 1, pct: 1, roi: 1, grow: 2, cac: 2 }[c.op];
+    if (c.op === "div") { r = a / b; cuenta = F(0) + " ÷ " + F(1); }
+    else if (c.op === "mil") { r = a / b * 1000; cuenta = F(0) + " ÷ " + F(1) + " × 1.000"; }
+    else if (c.op === "pct") { r = a / b * 100; cuenta = F(0) + " ÷ " + F(1) + " × 100"; }
+    else if (c.op === "roi") { r = (a - b) / b * 100; cuenta = "(" + F(0) + " − " + F(1) + ") ÷ " + F(1) + " × 100"; }
+    else if (c.op === "grow") { r = (a - b) / vals[2] * 100; cuenta = "(" + F(0) + " − " + F(1) + ") ÷ " + F(2) + " × 100"; }
+    else if (c.op === "cac") { r = (a + b) / vals[2]; cuenta = "(" + F(0) + " + " + F(1) + ") ÷ " + F(2); }
     else if (c.op === "ltv") { r = a * b * vals[2] * vals[3] / 100; cuenta = F(0) + " × " + F(1) + " × " + F(2) + " × " + F(3); }
-    return { r: r, cuenta: cuenta };
+    var nd = "";
+    if (dv && !vals[dv]) nd = "Sin resultado: «" + c.in[dv].lab.replace(/ \(.*\)$/, "") + "» está en 0 y no se puede dividir por cero.";
+    else if (!isFinite(r) || Math.abs(r) > 999999999999999) nd = "Sin resultado: da más de mil billones. Revisa si algún dato quedó con ceros de más.";
+    return { r: nd ? 0 : r, cuenta: cuenta, nd: nd };
   };
   window.cdCalcular = function (s, v) { var p = ci, pv = vals; ci = idx(s); vals = v || CALC[ci].in.map(function (x) { return x.v; }); var o = calcular(); ci = p; vals = pv; return o.r; };
   var show = function (n) { var c = CALC[ci]; return c.u === "$" ? fmt(n, true) : c.u === "x" ? dec(n, 1) + "x" : c.u === "veces" ? dec(n, 1) + " veces" : dec(n, 1) + "%"; };
+  var talla = function (el, t) { var n = t.length; el.style.fontSize = n > 7 ? "calc(var(--tl-rb, 96px) * " + Math.max(0.34, 7 / n).toFixed(3) + ")" : ""; el.style.letterSpacing = n > 7 ? "-.01em" : ""; };
   var resultado = function () {
     var c = CALC[ci], o = calcular(), r = o.r;
-    var good = c.dir > 0 ? r >= ob : r <= ob, d = ob ? Math.abs(r - ob) / ob * 100 : 0, dd = Math.round(d);
-    var msg = dd === 0 ? "Justo en tu objetivo." : good ? (c.dir > 0 ? "Un " + dd + "% por sobre tu objetivo. Vas bien." : "Un " + dd + "% bajo tu objetivo. Vas bien.") : (c.dir > 0 ? "Un " + dd + "% bajo tu objetivo. Hay espacio para mejorar." : "Un " + dd + "% por sobre tu objetivo: te está saliendo caro.");
-    $(".tl-fx b", tl).textContent = o.cuenta + " = " + show(r);
+    var good = !o.nd && (c.dir > 0 ? r >= ob : r <= ob), d = ob ? Math.abs(r - ob) / ob * 100 : 0, dd = Math.round(d);
+    var vz = ob ? r / ob : 0;
+    var msg = o.nd ? o.nd : d >= 1000 ? (good ? "Llegas a " + dec(vz, 0) + " veces tu objetivo. Vas bien." : "Estás en " + dec(vz, 0) + " veces tu objetivo: te está saliendo caro.") : dd === 0 ? "Justo en tu objetivo." : good ? (c.dir > 0 ? "Un " + dec(dd, 0) + "% por sobre tu objetivo. Vas bien." : "Un " + dec(dd, 0) + "% bajo tu objetivo. Vas bien.") : (c.dir > 0 ? "Un " + dec(dd, 0) + "% bajo tu objetivo. Hay espacio para mejorar." : "Un " + dec(dd, 0) + "% por sobre tu objetivo: te está saliendo caro.");
+    var txt = o.nd ? "—" : show(r);
+    $(".tl-fx b", tl).textContent = o.cuenta + " = " + txt;
     var res = $(".tl-res", tl);
-    res.className = "tl-res" + (good ? "" : " bad");
-    $("b", res).textContent = show(r);
+    res.className = "tl-res" + (good ? "" : " bad") + (o.nd ? " nd" : "");
+    $("b", res).textContent = txt; talla($("b", res), txt);
     $("p", res).textContent = msg;
     var bar = $(".tl-bar", tl);
     bar.className = "tl-bar" + (good ? "" : " low");
-    $("i", bar).style.width = Math.max(2, Math.min(100, (ob ? r / (2 * ob) : 0) * 100)) + "%";
+    $("i", bar).style.width = (o.nd ? 2 : Math.max(2, Math.min(100, (ob ? r / (2 * ob) : 0) * 100))) + "%";
     $$(".tl-obj-v", tl).forEach(function (x) { x.textContent = show(ob); });
     return good;
   };
@@ -67,8 +105,8 @@
     $(".tl-h", tl).innerHTML = esc(c.n) + "<span> · " + esc(c.l) + "</span>";
     $(".tl-ins", tl).innerHTML = c.in.map(function (x, k) {
       var lab = x.lab.replace(/ \(%\)/, ""), id = "tl-" + k;
-      return '<div class="tl-f"><div class="row"><label for="' + id + '">' + esc(lab) + '</label><span class="tl-box"><i>' + (x.m ? "$" : "") + '</i><input id="' + id + '" type="text" inputmode="decimal" data-k="' + k + '" value="' + (isP(x) ? vals[k] : fmt(vals[k], false)) + '"><i>' + (isP(x) ? "%" : "") + '</i></span></div>' +
-        '<input type="range" min="0" max="' + x.mx + '" step="' + x.st + '" value="' + vals[k] + '" data-k="' + k + '" aria-label="' + esc(lab) + '"></div>';
+      return '<div class="tl-f"><div class="row"><label for="' + id + '">' + esc(lab) + '</label><span class="tl-box"><i>' + (x.m ? "$" : "") + '</i><input id="' + id + '" type="text" inputmode="decimal" autocomplete="off" data-k="' + k + '" value="' + enCampo(x, vals[k]) + '"><i>' + (isP(x) ? "%" : "") + '</i></span></div>' +
+        '<input type="range" min="0" max="' + (cubica(x) ? 1000 : tope(x)) + '" step="' + (cubica(x) ? 1 : x.st) + '" value="' + aBarra(x, vals[k]) + '" data-k="' + k + '" aria-label="' + esc(lab) + '" aria-valuetext="' + esc((x.m ? "$" : "") + enCampo(x, vals[k]) + (isP(x) ? "%" : "")) + '"></div>';
     }).join("");
     $(".tl-fx p", tl).textContent = c.f;
     $(".tl-obj label", tl).textContent = c.dir > 0 ? "Tu objetivo (mínimo)" : "Tu objetivo (máximo que aceptas pagar)";
@@ -77,10 +115,13 @@
     $(".tl-res small", tl).textContent = "Tu " + c.n;
     $(".tl-mean", tl).innerHTML = "<b>Qué significa:</b> " + esc(c.m);
     var gl = $(".tl-gl", tl);
-    if (GL[c.s]) { gl.hidden = false; gl.href = GL[c.s]; } else gl.hidden = true;
+    if (gl) { if (GL[c.s]) { gl.hidden = false; gl.href = GL[c.s]; gl.textContent = GLT[c.s] || "Ver en el glosario →"; } else gl.hidden = true; }
     var nx = (ci + 1) % CALC.length;
     $(".tl-next", tl).textContent = "Siguiente: " + CALC[nx].n + " →";
-    $$("#calc [data-calc]").forEach(function (x) { x.classList.toggle("sel", x.getAttribute("data-calc") === c.s); });
+    if (!dlg) $$("#calc [data-calc]").forEach(function (x) { x.classList.toggle("sel", x.getAttribute("data-calc") === c.s); });
+    var gu = $(".tl-guia", tl);
+    if (gu) { gu.href = urlCalc(c.s); gu.textContent = "Ver la guía completa de " + c.n + " →"; }
+    if (dlg && dlg.open) window.cdGxGadget = "calculadoras/" + c.s;
     resultado();
   };
   var elegir = function (i, ir) {
@@ -95,19 +136,21 @@
   tl.addEventListener("input", function (e) {
     var t = e.target, k = t.getAttribute("data-k");
     if (t.type === "range" && k !== null) {
-      vals[+k] = Number(t.value);
       var x = CALC[ci].in[+k], box = $('input[type="text"][data-k="' + k + '"]', tl);
-      box.value = isP(x) ? vals[+k] : fmt(vals[+k], false);
+      vals[+k] = deBarra(x, t.value);
+      box.value = enCampo(x, vals[+k]);
+      t.setAttribute("aria-valuetext", (x.m ? "$" : "") + box.value + (isP(x) ? "%" : ""));
       resultado(); usar();
     } else if (t.classList.contains("tl-obj-r")) { ob = Number(t.value); resultado(); }
   });
   tl.addEventListener("change", function (e) {
     var t = e.target, k = t.getAttribute("data-k");
     if (t.type === "text" && k !== null) {
-      vals[+k] = parse(t.value);
-      var x = CALC[ci].in[+k];
-      t.value = isP(x) ? vals[+k] : fmt(vals[+k], false);
-      $('input[type="range"][data-k="' + k + '"]', tl).value = vals[+k];
+      var x = CALC[ci].in[+k], rg = $('input[type="range"][data-k="' + k + '"]', tl);
+      vals[+k] = isP(x) ? Math.min(100, parse(t.value)) : parse(t.value);
+      t.value = enCampo(x, vals[+k]);
+      rg.value = aBarra(x, vals[+k]);
+      rg.setAttribute("aria-valuetext", (x.m ? "$" : "") + t.value + (isP(x) ? "%" : ""));
       resultado(); usar();
     } else if (t.classList.contains("tl-obj-r")) {
       medir("calculadora_objetivo", { calculadora: CALC[ci].s, objetivo: ob, cumple: resultado() ? "si" : "no" });
@@ -116,7 +159,72 @@
   tl.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.type === "text") e.target.dispatchEvent(new Event("change", { bubbles: true })); });
   $(".tl-reset", tl).addEventListener("click", function () { elegir(ci, false); });
   var pagCalc = document.body.getAttribute("data-calc");
-  var urlCalc = window.cdCalcHref || function (x) { return "/calculadoras/" + x; };
+  if (dlg) {
+    /* Ventana: se abre con la tarjeta o con /calculadoras#<x>; se cierra con la X, clic fuera, Esc y el botón atrás */
+    var origen = null, apilada = false;
+    var sinHash = function () { return location.pathname + location.search; };
+    var hashCalc = function () { var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {} h = ANTES[h] || h; return idx(h); };
+    var mostrar = function (i) {
+      elegir(i, false);
+      if (!dlg.open) {
+        origen = origen || $('#calc [data-calc="' + CALC[i].s + '"]');
+        dlg.showModal();
+        document.documentElement.style.overflow = "hidden";
+      }
+      window.cdGxGadget = "calculadoras/" + CALC[i].s;
+      dlg.scrollTop = 0;
+      $("#calc-dlg-t").focus({ preventScroll: true });
+    };
+    var limpiar = function () {
+      document.documentElement.style.overflow = "";
+      window.cdGxGadget = null;
+      var o = origen; origen = null; apilada = false;
+      if (o && document.contains(o)) o.focus({ preventScroll: true });
+    };
+    var ocultar = function () { if (dlg.open) dlg.close(); else limpiar(); };
+    dlg.addEventListener("close", function () {   // también si el navegador la cerró solo (Esc repetido)
+      if (hashCalc() >= 0) { if (apilada && history.state && history.state.cdCalc) history.back(); else try { history.replaceState(null, "", sinHash()); } catch (e) {} }
+      limpiar();
+    });
+    var cerrar = function () {
+      if (!dlg.open) return;
+      if (apilada && history.state && history.state.cdCalc) { history.back(); return; }   // popstate cierra
+      try { history.replaceState(null, "", sinHash()); } catch (e) {}
+      ocultar();
+    };
+    var sincronizar = function () { var i = hashCalc(); if (i >= 0) mostrar(i); else if (dlg.open) ocultar(); };
+    $(".cl-x", dlg).addEventListener("click", cerrar);
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); cerrar(); });
+    dlg.addEventListener("click", function (e) {
+      if (e.target !== dlg) return;
+      var r = tl.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cerrar();
+    });
+    dlg.addEventListener("keydown", function (e) {   // foco atrapado dentro de la ventana
+      if (e.key !== "Tab") return;
+      var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dlg).filter(function (x) { return !x.disabled && !x.hidden && x.getClientRects().length; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1], act = document.activeElement;
+      if (e.shiftKey && (act === a || !dlg.contains(act) || act === $("#calc-dlg-t"))) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && act === z) { e.preventDefault(); a.focus(); }
+    });
+    window.addEventListener("popstate", sincronizar);
+    window.addEventListener("hashchange", sincronizar);
+    $(".tl-next", tl).addEventListener("click", function () {
+      var n = (ci + 1) % CALC.length;
+      try { history.replaceState(history.state, "", "#" + CALC[n].s); } catch (e) {}
+      mostrar(n);
+    });
+    abrirTarjeta = function (a, e) {
+      var i = idx(a.getAttribute("data-calc"));
+      e.preventDefault();
+      origen = a;
+      try { history.pushState({ cdCalc: CALC[i].s }, "", "#" + CALC[i].s); apilada = true; } catch (er) {}
+      mostrar(i);
+    };
+    elegir(0, false);
+    if (hashCalc() >= 0) { try { history.replaceState({ cdCalc: CALC[hashCalc()].s }, "", location.href); } catch (e) {} sincronizar(); }
+  } else {
   $(".tl-next", tl).addEventListener("click", function () { var n = CALC[(ci + 1) % CALC.length].s; if (pagCalc) { location.href = urlCalc(n); return; } elegir((ci + 1) % CALC.length, true); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-calc], [data-ir-calc]");
@@ -134,8 +242,21 @@
   };
   if (pagCalc) elegir(Math.max(0, idx(pagCalc)), false); else if (!desdeHash()) elegir(0, false);
   if (!pagCalc) window.addEventListener("hashchange", desdeHash);
-
   }
+  };
+  if (!esHub) montar();
+  else {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("#calc [data-calc]");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || idx(a.getAttribute("data-calc")) < 0) return;
+      montar(); abrirTarjeta(a, e);
+    });
+    var porHash = function () { if (montado) return; var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (er) {} if (idx(ANTES[h] || h) >= 0) montar(); };
+    window.addEventListener("hashchange", porHash);
+    window.addEventListener("popstate", porHash);
+    porHash();
+  }
+
   (function embudo() {
     var box = $("#embudo"); if (!box) return;
     var fi = 0, fv = [FU[0].ins.map(function (x) { return x[1]; }), FU[1].ins.map(function (x) { return x[1]; })], usado = {};
