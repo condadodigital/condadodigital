@@ -16,7 +16,7 @@
 
 ## Contenido
 
-- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 65 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
+- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 91 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Aprendizaje](https://www.condadodigital.cl/aprendizaje): cápsulas en video de 30 a 60 segundos con respuestas directas sobre publicidad pagada, resultados, contenido en redes y sitios web para pymes
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
@@ -125,6 +125,32 @@
 - [Informe de términos de búsqueda en Google Ads](https://www.condadodigital.cl/informe-de-terminos-de-busqueda): Qué muestra el informe de términos de búsqueda de Google Ads, cómo leerlo, cada cuánto revisarlo y cómo convertirlo en palabras clave nuevas y negativas.
 - [Anuncios en el Modo IA de Google](https://www.condadodigital.cl/anuncios-en-modo-ia): Qué son los anuncios en el Modo IA y en AI Overviews de Google, en qué países funcionan, qué campañas pueden aparecer y cómo prepararte desde Chile.
 - [Landing page que convierte](https://www.condadodigital.cl/landing-page-que-convierte): Cómo armar una landing page para tus anuncios: estructura, velocidad, formulario, confianza y medición. Guía práctica para pymes de Chile.
+- [API de conversiones de Meta](https://www.condadodigital.cl/api-de-conversiones-meta): Qué es la API de conversiones de Meta, por qué conviene usarla junto al píxel, cómo evitar eventos duplicados y cómo instalarla en una pyme sin programar.
+- [Categorías sensibles en Meta Ads](https://www.condadodigital.cl/categorias-sensibles-meta): Qué son las categorías especiales de anuncios de Meta, qué restricciones aplican en finanzas, empleo y vivienda, y cómo afectan a salud y bienestar.
+- [Cómo crear anuncios en Meta paso a paso](https://www.condadodigital.cl/como-crear-anuncios-en-meta): Guía para crear tu primera campaña en Meta Ads: objetivo, público, ubicaciones, presupuesto, anuncio y medición. Paso a paso para pymes de Chile.
+- [Formularios instantáneos de Meta](https://www.condadodigital.cl/formularios-instantaneos-meta): Cómo usar los formularios instantáneos de Meta: tipos de formulario, preguntas, intención alta, conexión con tu CRM y cómo mejorar la calidad de los leads.
+- [Instagram para negocios](https://www.condadodigital.cl/instagram-para-negocios): Cómo usar Instagram para tu negocio en 2026: perfil profesional, Reels, carruseles, reels de prueba, hashtags, mensajes y métricas que sí importan.
+- [Testing creativo en Meta](https://www.condadodigital.cl/testing-creativo): Cómo probar creatividades en Meta Ads: la herramienta de prueba de creatividades, pruebas A/B, qué variable testear, cuánto invertir y cómo leer los datos.
+- [Chatbots de WhatsApp](https://www.condadodigital.cl/chatbot-whatsapp): Cómo usar un chatbot de WhatsApp en tu pyme: app Business vs. API, ventanas de 24 y 72 horas, costos por mensaje, reglas de IA y flujos que sí sirven.
+- [Email marketing para pymes](https://www.condadodigital.cl/email-marketing-pymes): Cómo hacer email marketing en una pyme: armar la lista, correos que venden, automatizaciones, requisitos de Gmail, Ley del Consumidor y métricas clave.
+- [LinkedIn Ads para B2B](https://www.condadodigital.cl/linkedin-ads-b2b): Cómo usar LinkedIn Ads si vendes a empresas: presupuesto mínimo, segmentación por cargo e industria, formularios de LinkedIn, formatos y cómo medir.
+- [Micro-influencers para pymes](https://www.condadodigital.cl/micro-influencers-pymes): Cómo trabajar con micro-influencers si eres pyme: cómo encontrarlos, revisar su audiencia, cuánto pagar, cómo medir y qué exige el SERNAC.
+- [Pinterest para negocios](https://www.condadodigital.cl/pinterest-para-negocios): Cómo usar Pinterest para tu negocio: cuenta de empresa, pines, tableros, palabras clave, Pinterest Trends y cómo llevar tráfico a tu tienda o sitio web.
+- [Pinterest Predicts 2027](https://www.condadodigital.cl/pinterest-predicts-2027): Qué es Pinterest Predicts 2027, cuándo se publicó, cómo funciona el informe de tendencias de Pinterest y cómo convertirlo en ideas de contenido y campañas.
+- [Píxel de TikTok y eventos](https://www.condadodigital.cl/pixel-de-tiktok): Cómo instalar el píxel de TikTok, qué eventos estándar configurar, cuándo usar la API de eventos y cómo verificar que funcione en tu sitio o tienda online.
+- [Spark Ads en TikTok](https://www.condadodigital.cl/spark-ads-tiktok): Qué son los Spark Ads de TikTok, cómo pedir el código de autorización a un creador, cuánto dura el permiso y cómo usarlos en tu pyme.
+- [TikTok para negocios](https://www.condadodigital.cl/tiktok-para-negocios): Cómo usar TikTok para tu negocio sin pagar anuncios: cuenta de empresa, búsqueda en TikTok, formatos, ideas de contenido, métricas y cuándo pasar a pauta.
+- [Videos UGC para marcas](https://www.condadodigital.cl/videos-ugc): Qué son los videos UGC, cómo escribir un guion con voz de clienta, cómo contratar creadores, qué derechos pedir y cómo usarlos en anuncios.
+- [Carrito abandonado](https://www.condadodigital.cl/carrito-abandonado): Por qué 7 de cada 10 carritos se abandonan, cómo reducirlo en tu tienda online y cómo recuperar ventas con correo, WhatsApp y anuncios de remarketing.
+- [Despacho para e-commerce en Chile](https://www.condadodigital.cl/despacho-ecommerce-chile): Cómo organizar el despacho de una tienda online en Chile: opciones de envío, retiro, costos, plazos, qué exige el SERNAC y cómo comunicarlo para vender.
+- [Fichas de producto que venden](https://www.condadodigital.cl/fichas-de-producto): Cómo escribir fichas de producto que venden: títulos, descripciones, fotos, despacho, reseñas, datos estructurados y requisitos de Google Merchant Center.
+- [Google Analytics 4 para principiantes](https://www.condadodigital.cl/google-analytics-4-guia): Cómo usar Google Analytics 4 en tu pyme: instalación, eventos clave, informes útiles, retención de datos y el cambio de la Google tag de enero de 2027.
+- [Google Search Console para principiantes](https://www.condadodigital.cl/google-search-console): Cómo usar Google Search Console: verificar tu sitio, leer el informe de rendimiento, revisar indexación y ver tu visibilidad en AI Overviews y el Modo IA.
+- [Ley del consumidor para e-commerce](https://www.condadodigital.cl/ley-del-consumidor-ecommerce): Qué exige la Ley del Consumidor a las tiendas online en Chile: derecho a retracto, garantía legal de 6 meses, información obligatoria y correos.
+- [Medios de pago online en Chile](https://www.condadodigital.cl/medios-de-pago-online-chile): Qué medios de pago ofrecer en tu tienda online en Chile: tarjetas, débito, transferencias, billeteras digitales y links de pago, y cómo elegir proveedor.
+- [SEO local para pymes](https://www.condadodigital.cl/seo-local): Qué es el SEO local, cómo decide Google qué negocios mostrar cerca, cómo optimizar tu Perfil de Empresa, reseñas y sitio web para aparecer en Maps.
+- [Tasa de conversión en e-commerce](https://www.condadodigital.cl/tasa-de-conversion-ecommerce): Qué es la tasa de conversión de una tienda online, cómo calcularla en GA4, qué la afecta y cómo mejorarla con cambios en fichas, pago y velocidad.
+- [Vender en Mercado Libre](https://www.condadodigital.cl/vender-en-mercado-libre): Cómo vender en Mercado Libre Chile: tipos de publicación, comisiones, reputación, envíos, publicidad y cómo calcular si te conviene.
 
 ## Glosario
 

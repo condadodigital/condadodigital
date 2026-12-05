@@ -127,6 +127,32 @@
   { t: "Informe de términos de búsqueda en Google Ads", u: "/informe-de-terminos-de-busqueda", tipo: "Enciclopedia", k: "informe de terminos de busqueda google ads search terms negativas palabras clave" },
   { t: "Anuncios en el Modo IA de Google", u: "/anuncios-en-modo-ia", tipo: "Enciclopedia", k: "anuncios modo ia ai mode ai overviews google ads ai max" },
   { t: "Landing page que convierte", u: "/landing-page-que-convierte", tipo: "Enciclopedia", k: "landing page pagina de destino conversion formulario velocidad cro anuncios" },
+  { t: "API de conversiones de Meta", u: "/api-de-conversiones-meta", tipo: "Enciclopedia", k: "api de conversiones meta capi servidor pixel deduplicacion eventos" },
+  { t: "Categorías sensibles en Meta Ads", u: "/categorias-sensibles-meta", tipo: "Enciclopedia", k: "categorias especiales de anuncios meta credito empleo vivienda temas sociales restricciones" },
+  { t: "Cómo crear anuncios en Meta paso a paso", u: "/como-crear-anuncios-en-meta", tipo: "Enciclopedia", k: "como crear anuncios en meta facebook instagram ads campaña objetivos administrador" },
+  { t: "Formularios instantáneos de Meta", u: "/formularios-instantaneos-meta", tipo: "Enciclopedia", k: "formularios instantaneos meta lead ads clientes potenciales facebook instagram" },
+  { t: "Instagram para negocios", u: "/instagram-para-negocios", tipo: "Enciclopedia", k: "instagram para negocios reels contenido perfil profesional metricas pymes" },
+  { t: "Testing creativo en Meta", u: "/testing-creativo", tipo: "Enciclopedia", k: "testing creativo meta prueba ab anuncios creatividades variantes" },
+  { t: "Chatbots de WhatsApp", u: "/chatbot-whatsapp", tipo: "Enciclopedia", k: "chatbot whatsapp automatizacion api business ia atencion" },
+  { t: "Email marketing para pymes", u: "/email-marketing-pymes", tipo: "Enciclopedia", k: "email marketing pymes correos newsletter automatizacion tasa de apertura" },
+  { t: "LinkedIn Ads para B2B", u: "/linkedin-ads-b2b", tipo: "Enciclopedia", k: "linkedin ads b2b campaign manager segmentacion empresas lead gen" },
+  { t: "Micro-influencers para pymes", u: "/micro-influencers-pymes", tipo: "Enciclopedia", k: "micro influencers pymes creadores colaboraciones brief campañas" },
+  { t: "Pinterest para negocios", u: "/pinterest-para-negocios", tipo: "Enciclopedia", k: "pinterest para negocios pines tableros perfil de empresa trends" },
+  { t: "Pinterest Predicts 2027", u: "/pinterest-predicts-2027", tipo: "Enciclopedia", k: "pinterest predicts 2027 tendencias informe contenido" },
+  { t: "Píxel de TikTok y eventos", u: "/pixel-de-tiktok", tipo: "Enciclopedia", k: "pixel de tiktok eventos api de eventos instalacion medicion" },
+  { t: "Spark Ads en TikTok", u: "/spark-ads-tiktok", tipo: "Enciclopedia", k: "spark ads tiktok anuncios con publicaciones creadores codigo de autorizacion" },
+  { t: "TikTok para negocios", u: "/tiktok-para-negocios", tipo: "Enciclopedia", k: "tiktok para negocios contenido organico videos algoritmo pymes" },
+  { t: "Videos UGC para marcas", u: "/videos-ugc", tipo: "Enciclopedia", k: "videos ugc contenido generado por usuarios creadores anuncios marcas" },
+  { t: "Carrito abandonado", u: "/carrito-abandonado", tipo: "Enciclopedia", k: "carrito abandonado ecommerce recuperar ventas correo recordatorio checkout pago" },
+  { t: "Despacho para e-commerce en Chile", u: "/despacho-ecommerce-chile", tipo: "Enciclopedia", k: "despacho envios ecommerce chile courier transportista seguimiento retiro" },
+  { t: "Fichas de producto que venden", u: "/fichas-de-producto", tipo: "Enciclopedia", k: "fichas de producto descripcion fotos tienda online seo merchant center" },
+  { t: "Google Analytics 4 para principiantes", u: "/google-analytics-4-guia", tipo: "Enciclopedia", k: "google analytics 4 ga4 guia eventos clave informes principiantes" },
+  { t: "Google Search Console para principiantes", u: "/google-search-console", tipo: "Enciclopedia", k: "google search console indexacion rendimiento consultas sitemap seo" },
+  { t: "Ley del consumidor para e-commerce", u: "/ley-del-consumidor-ecommerce", tipo: "Enciclopedia", k: "ley del consumidor ecommerce derecho a retracto garantia sernac chile" },
+  { t: "Medios de pago online en Chile", u: "/medios-de-pago-online-chile", tipo: "Enciclopedia", k: "medios de pago online chile webpay mercado pago flow transferencia comisiones" },
+  { t: "SEO local para pymes", u: "/seo-local", tipo: "Enciclopedia", k: "seo local pymes perfil de empresa google maps reseñas negocio local" },
+  { t: "Tasa de conversión en e-commerce", u: "/tasa-de-conversion-ecommerce", tipo: "Enciclopedia", k: "tasa de conversion ecommerce tienda online cvr mejorar ventas checkout" },
+  { t: "Vender en Mercado Libre", u: "/vender-en-mercado-libre", tipo: "Enciclopedia", k: "vender en mercado libre marketplace comisiones envios publicaciones mercado ads" },
   { t: "Glosario de Marketing (168 términos)", u: "/glosario", tipo: "Sección", k: "glosario diccionario terminos cpc cpm ctr cac ltv roas mer ymyl pujas audiencias formatos" },
   { t: "Preguntas frecuentes", u: "/preguntas-frecuentes", tipo: "Sección", k: "faq preguntas que es paid media seo sem aeo geo pixel capi" },
   { t: "Herramientas de Marketing", u: "/herramientas", tipo: "Sección", k: "herramientas google ads meta ga4 gtm looker ahrefs semrush claude chatgpt" },
@@ -501,7 +527,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261201n", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261201o", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };
