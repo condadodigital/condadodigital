@@ -16,7 +16,7 @@
 
 ## Contenido
 
-- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 55 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
+- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 65 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Aprendizaje](https://www.condadodigital.cl/aprendizaje): cápsulas en video de 30 a 60 segundos con respuestas directas sobre publicidad pagada, resultados, contenido en redes y sitios web para pymes
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
@@ -115,6 +115,16 @@
 - [Pinterest Ads en Chile](https://www.condadodigital.cl/pinterest-ads-chile): Pinterest Ads funciona en Chile desde 2022. Objetivos de campaña, Performance+, presupuesto, rubros donde rinde mejor y cómo empezar si tienes una pyme.
 - [Publicidad con influencers en Chile: qué exige la ley](https://www.condadodigital.cl/publicidad-con-influencers-chile): Qué dice la circular del SERNAC sobre publicidad nativa e influencers, qué debe declarar una marca y cómo trabajar con creadores sin infringir la ley.
 - [ROAS y ROAS de equilibrio](https://www.condadodigital.cl/roas-de-equilibrio): Qué es el ROAS, cómo calcular tu ROAS de equilibrio según tu margen y cómo usarlo para fijar el ROAS objetivo en Google Ads y Meta. Con fórmula y ejemplo.
+- [Palabras clave negativas y concordancias en Google Ads](https://www.condadodigital.cl/palabras-clave-negativas): Qué son las palabras clave negativas, cómo funcionan sus concordancias, qué no bloquean y cómo armar tu lista para no pagar por búsquedas que no venden.
+- [Nivel de calidad en Google Ads](https://www.condadodigital.cl/nivel-de-calidad-google-ads): Qué es el nivel de calidad de Google Ads, sus tres componentes, por qué no es un factor de la subasta y cómo usarlo para mejorar anuncios y páginas.
+- [Smart Bidding: CPA objetivo, ROAS objetivo o maximizar conversiones](https://www.condadodigital.cl/smart-bidding): Qué es Smart Bidding, en qué se diferencian CPA objetivo, ROAS objetivo, maximizar conversiones y maximizar valor, y cuál conviene según tus datos.
+- [Conversiones mejoradas en Google Ads](https://www.condadodigital.cl/conversiones-mejoradas): Qué son las conversiones mejoradas de Google Ads para web y para clientes potenciales, cómo funcionan con datos cifrados y cómo configurarlas en tu pyme.
+- [YouTube Ads para pymes](https://www.condadodigital.cl/youtube-ads-pymes): Cómo anunciar en YouTube siendo pyme: formatos (in-stream, Shorts, bumper, in-feed), cómo se cobra, qué campaña elegir y cómo hacer videos que funcionen.
+- [Anuncios en Google Maps](https://www.condadodigital.cl/anuncios-en-google-maps): Cómo anunciar en Google Maps: pines promocionados, búsqueda en el mapa, requisitos del Perfil de Empresa y qué campañas usar si tienes un negocio local.
+- [Verificación de anunciante en Google Ads](https://www.condadodigital.cl/verificacion-de-anunciante-google): Qué es la verificación de anunciante de Google Ads, qué documentos piden, cuánto demora y cómo evitar que tu cuenta quede pausada. Guía para pymes.
+- [Informe de términos de búsqueda en Google Ads](https://www.condadodigital.cl/informe-de-terminos-de-busqueda): Qué muestra el informe de términos de búsqueda de Google Ads, cómo leerlo, cada cuánto revisarlo y cómo convertirlo en palabras clave nuevas y negativas.
+- [Anuncios en el Modo IA de Google](https://www.condadodigital.cl/anuncios-en-modo-ia): Qué son los anuncios en el Modo IA y en AI Overviews de Google, en qué países funcionan, qué campañas pueden aparecer y cómo prepararte desde Chile.
+- [Landing page que convierte](https://www.condadodigital.cl/landing-page-que-convierte): Cómo armar una landing page para tus anuncios: estructura, velocidad, formulario, confianza y medición. Guía práctica para pymes de Chile.
 
 ## Glosario
 

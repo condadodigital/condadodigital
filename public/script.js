@@ -117,6 +117,16 @@
   { t: "Pinterest Ads en Chile", u: "/pinterest-ads-chile", tipo: "Enciclopedia", k: "pinterest ads chile pines performance+ inspiracion" },
   { t: "Publicidad con influencers en Chile: qué exige la ley", u: "/publicidad-con-influencers-chile", tipo: "Enciclopedia", k: "influencers publicidad chile sernac ley creadores contenido pagado etiqueta" },
   { t: "ROAS y ROAS de equilibrio", u: "/roas-de-equilibrio", tipo: "Enciclopedia", k: "roas equilibrio retorno inversion publicitaria margen break even valor de conversion" },
+  { t: "Palabras clave negativas y concordancias en Google Ads", u: "/palabras-clave-negativas", tipo: "Enciclopedia", k: "palabras clave negativas concordancia amplia frase exacta excluir busquedas google ads lista" },
+  { t: "Nivel de calidad en Google Ads", u: "/nivel-de-calidad-google-ads", tipo: "Enciclopedia", k: "nivel de calidad quality score google ads ctr esperado relevancia del anuncio experiencia pagina de destino" },
+  { t: "Smart Bidding: CPA objetivo, ROAS objetivo o maximizar conversiones", u: "/smart-bidding", tipo: "Enciclopedia", k: "smart bidding cpa objetivo roas objetivo maximizar conversiones valor pujas automaticas google ads" },
+  { t: "Conversiones mejoradas en Google Ads", u: "/conversiones-mejoradas", tipo: "Enciclopedia", k: "conversiones mejoradas enhanced conversions google ads datos cifrados clientes potenciales medicion" },
+  { t: "YouTube Ads para pymes", u: "/youtube-ads-pymes", tipo: "Enciclopedia", k: "youtube ads pymes anuncios video in-stream shorts bumper in-feed costo por vista" },
+  { t: "Anuncios en Google Maps", u: "/anuncios-en-google-maps", tipo: "Enciclopedia", k: "anuncios google maps pines promocionados negocio local perfil de empresa" },
+  { t: "Verificación de anunciante en Google Ads", u: "/verificacion-de-anunciante-google", tipo: "Enciclopedia", k: "verificacion de anunciante google ads documentos identidad cuenta pausada d-u-n-s" },
+  { t: "Informe de términos de búsqueda en Google Ads", u: "/informe-de-terminos-de-busqueda", tipo: "Enciclopedia", k: "informe de terminos de busqueda google ads search terms negativas palabras clave" },
+  { t: "Anuncios en el Modo IA de Google", u: "/anuncios-en-modo-ia", tipo: "Enciclopedia", k: "anuncios modo ia ai mode ai overviews google ads ai max" },
+  { t: "Landing page que convierte", u: "/landing-page-que-convierte", tipo: "Enciclopedia", k: "landing page pagina de destino conversion formulario velocidad cro anuncios" },
   { t: "Glosario de Marketing (168 términos)", u: "/glosario", tipo: "Sección", k: "glosario diccionario terminos cpc cpm ctr cac ltv roas mer ymyl pujas audiencias formatos" },
   { t: "Preguntas frecuentes", u: "/preguntas-frecuentes", tipo: "Sección", k: "faq preguntas que es paid media seo sem aeo geo pixel capi" },
   { t: "Herramientas de Marketing", u: "/herramientas", tipo: "Sección", k: "herramientas google ads meta ga4 gtm looker ahrefs semrush claude chatgpt" },
@@ -491,7 +501,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261201m", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261201n", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };
