@@ -1720,3 +1720,10 @@ a.a-row:hover{color:#FFFFFF}
 .cf-txt>p:not(.pg-kick){font-size:16px}
 .cf-acc{flex-direction:column;gap:6px;margin-top:22px}
 .cf-acc .pg-btn{padding:14px 18px;font-size:15px}}
+/* Celular: sin entradas ligadas al scroll. En iOS 26 dejaban textos y bloques corridos y transparentes (sobre todo el pie de página). */
+@media (max-width:760px){
+  .k-l,.k-r,.k-rise,.k-z,.k-t,.k-step,.k-bigin,.k-i,.pg-scroll{animation:none!important;opacity:1!important;transform:none!important}
+  .me-n[style*="left:-"]{left:8px!important}
+  .me-n[style*="right:"]{right:8px!important}
+  .me-n{max-width:calc(100% - 16px)!important}
+}
