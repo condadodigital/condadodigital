@@ -718,7 +718,8 @@ input[type=range]{cursor:pointer}
   .k-video{flex:0 0 280px!important}
   .k-r [style*="grid-template-columns:repeat(3"]{grid-template-columns:minmax(0,1fr)!important}
   .k-grid4{grid-template-columns:minmax(0,1fr)!important;gap:30px!important}
-  .ec-btn{width:62px!important;height:62px!important;right:14px!important;bottom:14px!important}.ec-btn img{width:52px!important}
+  .ec-btn{width:54px!important;height:54px!important;right:12px!important;bottom:12px!important}.ec-btn img{width:45px!important}
+  .ec-ping{width:54px;height:54px;right:12px;bottom:12px}
 }
 @media (hover:none),(max-width:760px){
   .mq-d{display:none!important}.mq-m{display:inline!important}
@@ -1606,8 +1607,8 @@ a.a-row:hover{color:#FFFFFF}
 .pg-lead a{color:#1E6B47;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .pr-in .pg-em[data-w]::before{content:attr(data-w)}
 .sv-rot [aria-hidden] .k-it[data-w]::before{content:attr(data-w)}
-/* móvil: espacio bajo el pie para que el botón flotante de Conde (.ec-btn, 62 px + 14 px) no tape los últimos enlaces */
-@media (max-width:760px){body:not(.sin-conde) .k-foot{padding-bottom:100px!important}}
+/* móvil: espacio bajo el pie para que el botón flotante de Conde (.ec-btn, 54 px + 12 px) no tape los últimos enlaces */
+@media (max-width:760px){body:not(.sin-conde) .k-foot{padding-bottom:88px!important}}
 /* ===== Portada: hero oscuro con fibras de luz (hero-oscuro) ===== */
 .hx.hE{background-color:#020403!important;background-image:none!important;color:#FFFFFF}
 .hx.hE::after{content:none;background:none}
@@ -1726,4 +1727,15 @@ a.a-row:hover{color:#FFFFFF}
   .me-n[style*="left:-"]{left:8px!important}
   .me-n[style*="right:"]{right:8px!important}
   .me-n{max-width:calc(100% - 16px)!important}
+}
+/* inicio, servicios: la tarjeta flotante de la última fila se abre hacia arriba; así la sección no necesita 200 px de relleno inferior (antes dejaba un hueco grande antes de «Cómo trabajamos») */
+#servicios .f-wrap:last-child .f-card{top:auto;bottom:-12px;transform:rotate(8deg) scale(.6);transform-origin:right bottom}
+#servicios .f-wrap:last-child:hover .f-card,#servicios .f-wrap:last-child:focus-within .f-card{transform:rotate(-3deg) scale(1)}
+/* inicio, «Cómo trabajamos»: en pantallas táctiles o de 760 px o menos se lee cada paso sin tocar la tarjeta */
+@media (hover:none),(max-width:760px){
+  .pb-card{height:auto;cursor:default;perspective:none}
+  .pb-in{height:auto;transform:none!important;transition:none}
+  .pb-f{display:none}
+  .pb-b{position:relative;inset:auto;transform:none;-webkit-backface-visibility:visible;backface-visibility:visible}
+  .pb-line{display:none}
 }
