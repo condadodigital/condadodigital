@@ -909,9 +909,8 @@ button.pg-btn{border:0;cursor:pointer;font-family:'DM Sans','DM Sans Fallback',s
 .ar-grid{display:grid;grid-template-columns:220px minmax(0,720px) 240px;gap:56px;justify-content:center;padding:20px 40px 100px}
 .ar-toc{align-self:start;font-size:14px}
 .ar-toc p{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#55635B}
-.ar-toc a{display:flex;gap:10px;padding:8px 0 8px 14px;border-left:2px solid #E4E0D5;color:#55635B;text-decoration:none;line-height:1.4;transition:all .25s}
-.ar-toc a:hover{color:#0B1512;border-left-color:#0B1512;padding-left:18px}
-.ar-toc a.on{color:#0B1512;font-weight:700;border-left-color:#0B1512}
+.ar-toc a{display:flex;gap:10px;padding:8px 0 8px 14px;border-left:2px solid #E4E0D5;color:#55635B;text-decoration:none;line-height:1.4}
+.ar-toc a:hover{color:#0B1512;border-left-color:#0B1512}
 .ar-toc a b{font-weight:700;opacity:.5;min-width:18px}
 .ar-body{font-size:19px;line-height:1.8;color:#1E2A25}
 .ar-body h2{margin:64px 0 18px;font-family:'Fraunces','Fraunces Fallback',serif;font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-.8px;color:#0B1512;scroll-margin-top:110px}
