@@ -1353,6 +1353,7 @@ img,video{max-width:100%}
 @media (max-width:600px){body.ck-pendiente .ec-btn,body.ck-pendiente .ec-hint,body.ck-pendiente .ec-ping{display:none}}
 .ck-tabw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .ck-tab td{vertical-align:top}
+@media (min-width:761px){body.es-articulo .ck-card,body.es-articulo .ck-re{right:24px;left:auto}}
 @media (max-width:600px){.ck-card{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:20px;border-radius:20px}.ck-panel{padding:24px 18px;border-radius:22px}.ck-btns3{grid-template-columns:1fr!important}.ck-re{left:12px;bottom:12px}}
 .ia-wrap{display:none}
 .con-intro .ia-wrap{display:block}
