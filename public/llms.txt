@@ -1,6 +1,6 @@
 # Condado Digital
 
-> Condado Digital (https://www.condadodigital.cl) es una agencia de marketing digital 100 % online de Chile, fundada por Esleyter Conde, que ayuda a pymes y emprendedores a conseguir clientes con publicidad pagada, redes sociales, SEO y sitios web medidos con datos. Ofrece gestión de campañas en Google Ads, Meta Ads, TikTok Ads y LinkedIn Ads, social media, SEO, diseño web y mentorías, y publica en abierto una enciclopedia de 91 guías, un glosario de 168 términos y 20 calculadoras gratis, en español de Chile y con ejemplos en pesos chilenos. Fundador: Esleyter Conde, especialista en Paid Media (https://cl.linkedin.com/in/esleyter-conde-511890251).
+> Condado Digital (https://www.condadodigital.cl) es una agencia de marketing digital 100 % online de Chile, fundada por Esleyter Conde, que ayuda a pymes y emprendedores a conseguir clientes con publicidad pagada, redes sociales, SEO y sitios web medidos con datos. Ofrece gestión de campañas en Google Ads, Meta Ads, TikTok Ads y LinkedIn Ads, social media, SEO, diseño web y mentorías, y publica en abierto una enciclopedia de 95 guías, un glosario de 168 términos y 20 calculadoras gratis, en español de Chile y con ejemplos en pesos chilenos. Fundador: Esleyter Conde, especialista en Paid Media (https://cl.linkedin.com/in/esleyter-conde-511890251).
 
 ## Páginas principales
 
@@ -16,7 +16,7 @@
 
 ## Contenido
 
-- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 91 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
+- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 95 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Aprendizaje](https://www.condadodigital.cl/aprendizaje): cápsulas en video de 30 a 60 segundos con respuestas directas sobre publicidad pagada, resultados, contenido en redes y sitios web para pymes
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
@@ -151,6 +151,10 @@
 - [SEO local para pymes](https://www.condadodigital.cl/seo-local): Qué es el SEO local, cómo decide Google qué negocios mostrar cerca, cómo optimizar tu Perfil de Empresa, reseñas y sitio web para aparecer en Maps.
 - [Tasa de conversión en e-commerce](https://www.condadodigital.cl/tasa-de-conversion-ecommerce): Qué es la tasa de conversión de una tienda online, cómo calcularla en GA4, qué la afecta y cómo mejorarla con cambios en fichas, pago y velocidad.
 - [Vender en Mercado Libre](https://www.condadodigital.cl/vender-en-mercado-libre): Cómo vender en Mercado Libre Chile: tipos de publicación, comisiones, reputación, envíos, publicidad y cómo calcular si te conviene.
+- [SEO](https://www.condadodigital.cl/que-es-el-seo): Qué es el SEO, cómo Google rastrea, indexa y ordena páginas, qué mitos ignorar y cómo empezar en tu pyme, con datos de Chile y el impacto de la IA.
+- [Sitemap](https://www.condadodigital.cl/que-es-un-sitemap): Qué es un sitemap XML, si tu pyme lo necesita, cómo crearlo y enviarlo en Search Console, y qué errores evitar. Con las reglas oficiales de Google.
+- [Robots.txt](https://www.condadodigital.cl/robots-txt): Qué es el robots.txt, cómo escribirlo, qué no bloquear y cómo manejar los rastreadores de IA como GPTBot y Google-Extended sin perder visibilidad.
+- [AEO y GEO](https://www.condadodigital.cl/aeo-y-geo): Qué son el AEO y el GEO, en qué se diferencian del SEO, qué funciona de verdad para aparecer en Google con IA y ChatGPT, y cómo medirlo en tu pyme.
 
 ## Glosario
 
