@@ -153,6 +153,10 @@
   { t: "SEO local para pymes", u: "/seo-local", tipo: "Enciclopedia", k: "seo local pymes perfil de empresa google maps reseñas negocio local" },
   { t: "Tasa de conversión en e-commerce", u: "/tasa-de-conversion-ecommerce", tipo: "Enciclopedia", k: "tasa de conversion ecommerce tienda online cvr mejorar ventas checkout" },
   { t: "Vender en Mercado Libre", u: "/vender-en-mercado-libre", tipo: "Enciclopedia", k: "vender en mercado libre marketplace comisiones envios publicaciones mercado ads" },
+  { t: "SEO", u: "/que-es-el-seo", tipo: "Enciclopedia", k: "seo que es el seo posicionamiento organico google rastreo indexacion buscadores" },
+  { t: "Sitemap", u: "/que-es-un-sitemap", tipo: "Enciclopedia", k: "sitemap que es un sitemap xml mapa del sitio search console indexacion" },
+  { t: "Robots.txt", u: "/robots-txt", tipo: "Enciclopedia", k: "robots txt rastreadores googlebot gptbot google-extended bloquear ia" },
+  { t: "AEO y GEO", u: "/aeo-y-geo", tipo: "Enciclopedia", k: "aeo geo optimizacion motores de respuesta generativos chatgpt ai overviews ia" },
   { t: "Glosario de Marketing (168 términos)", u: "/glosario", tipo: "Sección", k: "glosario diccionario terminos cpc cpm ctr cac ltv roas mer ymyl pujas audiencias formatos" },
   { t: "Preguntas frecuentes", u: "/preguntas-frecuentes", tipo: "Sección", k: "faq preguntas que es paid media seo sem aeo geo pixel capi" },
   { t: "Herramientas de Marketing", u: "/herramientas", tipo: "Sección", k: "herramientas google ads meta ga4 gtm looker ahrefs semrush claude chatgpt" },
@@ -527,7 +531,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261209c", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261211a", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };
