@@ -8,14 +8,30 @@
   var DQART={"que-es-el-marketing-digital": {"t": "Marketing digital", "cat": "Fundamentos"}, "marketing-tradicional-vs-digital": {"t": "Marketing tradicional vs. marketing digital", "cat": "Fundamentos"}, "embudo-de-marketing": {"t": "Embudo de marketing", "cat": "Estrategia"}, "publicidad-pagada-vs-organica": {"t": "Publicidad pagada vs. orgánica", "cat": "Publicidad"}, "analitica-digital": {"t": "Analítica digital", "cat": "Medición"}, "marketing-con-ia": {"t": "Marketing con inteligencia artificial", "cat": "IA y buscadores"}, "core-update-google-noviembre-2026": {"t": "Core update de Google de noviembre 2026", "cat": "IA y buscadores"}, "chatgpt-ads-chile": {"t": "ChatGPT Ads en Chile", "cat": "IA y buscadores"}, "sitio-web": {"t": "Sitio web", "cat": "Fundamentos"}, "tienda-online": {"t": "Tienda online en Chile", "cat": "Estrategia"}, "crear-sitio-web-con-ia": {"t": "Crear un sitio web con inteligencia artificial", "cat": "IA y buscadores"}, "perfil-de-empresa-google": {"t": "Perfil de Empresa de Google", "cat": "IA y buscadores"}, "whatsapp-business": {"t": "WhatsApp Business", "cat": "Estrategia"}, "meta-ads-vs-google-ads": {"t": "Meta Ads vs Google Ads", "cat": "Publicidad"}, "biblioteca-de-anuncios": {"t": "Cómo investigar los anuncios de tu competencia", "cat": "Publicidad"}, "fechas-comerciales-chile": {"t": "Fechas comerciales en Chile", "cat": "Estrategia"}, "meta-andromeda": {"t": "Meta Andromeda", "cat": "Publicidad"}, "advantage-plus-meta": {"t": "Advantage+ de Meta", "cat": "Publicidad"}, "ai-max-google-ads": {"t": "AI Max para campañas de Búsqueda", "cat": "Publicidad"}, "anuncios-con-ia": {"t": "Anuncios creados con IA", "cat": "Publicidad"}, "como-usar-ia-en-marketing": {"t": "Cómo usar la IA en el marketing de tu pyme", "cat": "IA y buscadores"}, "agentes-de-ia-marketing": {"t": "Agentes de IA en marketing", "cat": "IA y buscadores"}, "ia-para-tu-marca": {"t": "IA para tu marca", "cat": "IA y buscadores"}, "ia-para-redes-sociales": {"t": "IA para redes sociales", "cat": "Estrategia"}, "meta-business-agent": {"t": "Meta Business Agent", "cat": "Estrategia"}, "trafico-de-ia-en-ga4": {"t": "Cómo medir el tráfico de IA en GA4", "cat": "Medición"}, "agencia-freelance-o-equipo-interno": {"t": "Agencia, freelance o equipo interno", "cat": "Estrategia"}, "asesoria-de-marketing-digital": {"t": "Asesoría de marketing digital", "cat": "Estrategia"}, "como-elegir-agencia-marketing-digital": {"t": "Cómo elegir una agencia de marketing digital", "cat": "Estrategia"}, "brief-para-agencia-de-marketing": {"t": "Brief para una agencia de marketing", "cat": "Estrategia"}, "precio-agencia-marketing-digital": {"t": "Cuánto cuesta una agencia de marketing digital en Chile", "cat": "Estrategia"}, "cuanto-invertir-en-publicidad-digital": {"t": "Cuánto invertir en publicidad digital", "cat": "Estrategia"}, "cuentas-publicitarias-a-tu-nombre": {"t": "Tus cuentas publicitarias, a tu nombre", "cat": "Publicidad"}, "auditoria-de-campanas-publicitarias": {"t": "Auditoría de campañas publicitarias", "cat": "Publicidad"}, "google-partner-meta-business-partner": {"t": "Google Partner y Meta Business Partner", "cat": "Publicidad"}, "kpis-para-evaluar-agencia-de-marketing": {"t": "KPIs para evaluar a tu agencia de marketing", "cat": "Medición"}, "marketing-de-navidad": {"t": "Marketing de Navidad para pymes", "cat": "Estrategia"}, "marketing-de-verano": {"t": "Marketing de verano para pymes", "cat": "Estrategia"}, "plan-de-marketing-2027": {"t": "Plan de marketing 2027 para pymes", "cat": "Estrategia"}, "retail-media-chile": {"t": "Retail media en Chile", "cat": "Publicidad"}, "tiktok-shop-chile": {"t": "TikTok Shop en Chile", "cat": "Publicidad"}, "conversiones-en-el-dispositivo-meta": {"t": "Conversiones medidas en el dispositivo del cliente (Meta Pixel)", "cat": "Medición"}, "google-tag-y-tag-manager": {"t": "Google tag y Google Tag Manager se unifican", "cat": "Medición"}, "aparecer-en-respuestas-de-ia": {"t": "Cómo aparecer en las respuestas de la IA de Google", "cat": "IA y buscadores"}, "comercio-agentico": {"t": "Comercio agéntico", "cat": "IA y buscadores"}, "anuncios-clic-a-whatsapp": {"t": "Anuncios de clic a WhatsApp", "cat": "Publicidad"}, "como-crear-campana-google-ads": {"t": "Cómo crear tu primera campaña en Google Ads", "cat": "Publicidad"}, "performance-max": {"t": "Performance Max", "cat": "Publicidad"}, "google-display-a-demand-gen": {"t": "Las campañas de Display pasan a Demand Gen", "cat": "Publicidad"}, "google-shopping-merchant-center": {"t": "Google Shopping y Merchant Center", "cat": "Publicidad"}, "cuenta-publicitaria-meta-restringida": {"t": "Cuenta publicitaria de Meta restringida: qué hacer", "cat": "Publicidad"}, "tiktok-ads-para-pymes": {"t": "TikTok Ads para pymes", "cat": "Publicidad"}, "pinterest-ads-chile": {"t": "Pinterest Ads en Chile", "cat": "Publicidad"}, "publicidad-con-influencers-chile": {"t": "Publicidad con influencers en Chile: qué exige la ley", "cat": "Publicidad"}, "roas-de-equilibrio": {"t": "ROAS y ROAS de equilibrio", "cat": "Medición"}};
   (function lista() {
     var grid = $("#en-grid"); if (!grid) return;
-    var cards = $$(".ef", grid), chips = $$(".pg-chip[data-cat]"), q = $("#en-q"), vacio = $("#en-vacio"), cat = "todas";
-    var filtrar = function () {
+    // Tarjetas por tanda. Si lo cambias, cambia también TANDA en scripts/enciclopedia.py y :nth-child(n+25) en styles.css.
+    var TANDA = 24, CLAVE = "en-lista";
+    var cards = $$(".ef", grid), chips = $$(".pg-chip[data-cat]"), q = $("#en-q"), vacio = $("#en-vacio");
+    var caja = $("#en-mas"), btn = $("#en-mas-btn"), cuenta = $("#en-cuenta");
+    var cat = "todas", limite = TANDA, txt = cards.map(function (c) { return norm(c.textContent); });
+    var pintar = function () {
       var v = norm(q ? q.value.trim() : ""), n = 0;
-      cards.forEach(function (c) {
-        var ok = (cat === "todas" || c.getAttribute("data-cat") === cat) && (!v || norm(c.textContent).indexOf(v) !== -1);
-        c.hidden = !ok; if (ok) n++;
+      cards.forEach(function (c, i) {
+        var ok = (cat === "todas" || c.getAttribute("data-cat") === cat) && (!v || txt[i].indexOf(v) !== -1);
+        c.hidden = !ok;
+        c.classList.toggle("en-fuera", ok && n >= limite);
+        if (ok) n++;
       });
       vacio.hidden = n > 0;
+      if (caja) {
+        caja.hidden = n === 0;
+        cuenta.textContent = "Mostrando " + Math.min(limite, n) + " de " + n;
+        btn.hidden = limite >= n;
+      }
+      grid.classList.add("en-listo");
+    };
+    var filtrar = function () { limite = TANDA; pintar(); };
+    var guardar = function () {
+      try { sessionStorage.setItem(CLAVE, JSON.stringify({ limite: limite, cat: cat, q: q ? q.value : "", y: window.scrollY })); } catch (e) {}
     };
     var slug = function (t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
     var activar = function (b) {
@@ -37,7 +53,26 @@
       });
     });
     if (q) q.addEventListener("input", filtrar);
-    if (location.hash && desdeHash() && chips[0].scrollIntoView) chips[0].parentNode.scrollIntoView({ block: "start" });
+    if (btn) btn.addEventListener("click", function () {
+      var antes = limite, nueva = null, k = 0;
+      limite += TANDA; pintar();
+      cards.forEach(function (c) { if (!c.hidden) { if (k === antes) nueva = c; k++; } });
+      if (nueva) nueva.focus();
+      window.cdMedir && window.cdMedir("enciclopedia_ver_mas", { mostrando: Math.min(limite, k), total: k, categoria: cat });
+    });
+    var conHash = location.hash && desdeHash();
+    if (!conHash) pintar();
+    // Al volver atrás desde un artículo, recupera cuántas tarjetas había abiertas y la posición.
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var previo = null;
+    try { previo = JSON.parse(sessionStorage.getItem(CLAVE) || "null"); } catch (e) {}
+    if (previo && nav && nav.type === "back_forward" && previo.cat === cat && (!q || previo.q === q.value) && previo.limite > TANDA) {
+      limite = previo.limite; pintar();
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.scrollTo(0, previo.y || 0);
+    } else if (conHash && chips[0].scrollIntoView) chips[0].parentNode.scrollIntoView({ block: "start" });
+    grid.addEventListener("click", function (e) { if (e.target.closest(".ef")) guardar(); });
+    window.addEventListener("pagehide", guardar);
     window.addEventListener("hashchange", function () { if (desdeHash()) chips[0].parentNode.scrollIntoView({ block: "start" }); });
     var tactil = window.matchMedia("(hover: none)");
     grid.addEventListener("click", function (e) {
