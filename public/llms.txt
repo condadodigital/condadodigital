@@ -1,6 +1,6 @@
 # Condado Digital
 
-> Condado Digital (https://www.condadodigital.cl) es una agencia de marketing digital 100 % online de Chile, fundada por Esleyter Conde, que ayuda a pymes y emprendedores a conseguir clientes con publicidad pagada, redes sociales, SEO y sitios web medidos con datos. Ofrece gestión de campañas en Google Ads, Meta Ads, TikTok Ads y LinkedIn Ads, social media, SEO, diseño web y mentorías, y publica en abierto una enciclopedia de 95 guías, un glosario de 168 términos y 20 calculadoras gratis, en español de Chile y con ejemplos en pesos chilenos. Fundador: Esleyter Conde, especialista en Paid Media (https://cl.linkedin.com/in/esleyter-conde-511890251).
+> Condado Digital (https://www.condadodigital.cl) es una agencia de marketing digital 100 % online de Chile, fundada por Esleyter Conde, que ayuda a pymes y emprendedores a conseguir clientes con publicidad pagada, redes sociales, SEO y sitios web medidos con datos. Ofrece gestión de campañas en Google Ads, Meta Ads, TikTok Ads y LinkedIn Ads, social media, SEO, diseño web y mentorías, y publica en abierto una enciclopedia de 105 guías, un glosario de 168 términos y 20 calculadoras gratis, en español de Chile y con ejemplos en pesos chilenos. Fundador: Esleyter Conde, especialista en Paid Media (https://cl.linkedin.com/in/esleyter-conde-511890251).
 
 ## Páginas principales
 
@@ -16,7 +16,7 @@
 
 ## Contenido
 
-- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 95 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
+- [Enciclopedia](https://www.condadodigital.cl/enciclopedia): 105 guías de referencia sobre marketing digital para pymes de Chile y Latinoamérica, con datos verificados y fuentes
 - [Glosario](https://www.condadodigital.cl/glosario): 168 términos de marketing digital con definición, fórmula y ejemplo
 - [Aprendizaje](https://www.condadodigital.cl/aprendizaje): cápsulas en video de 30 a 60 segundos con respuestas directas sobre publicidad pagada, resultados, contenido en redes y sitios web para pymes
 - [Herramientas](https://www.condadodigital.cl/herramientas): herramientas de marketing recomendadas
@@ -155,6 +155,16 @@
 - [Sitemap](https://www.condadodigital.cl/que-es-un-sitemap): Qué es un sitemap XML, si tu pyme lo necesita, cómo crearlo y enviarlo en Search Console, y qué errores evitar. Con las reglas oficiales de Google.
 - [Robots.txt](https://www.condadodigital.cl/robots-txt): Qué es el robots.txt, cómo escribirlo, qué no bloquear y cómo manejar los rastreadores de IA como GPTBot y Google-Extended sin perder visibilidad.
 - [AEO y GEO](https://www.condadodigital.cl/aeo-y-geo): Qué son el AEO y el GEO, en qué se diferencian del SEO, qué funciona de verdad para aparecer en Google con IA y ChatGPT, y cómo medirlo en tu pyme.
+- [Meta Ads en 2027](https://www.condadodigital.cl/meta-ads-2027): Andromeda, GEM, señales de Meta AI, anuncios creados con IA y Muse para pymes: qué cambia en Meta Ads hacia 2027 y cómo preparar tu cuenta hoy.
+- [Ubicaciones en Meta Ads](https://www.condadodigital.cl/ubicaciones-meta-ads): Meta quitó la exclusión de ubicaciones por conjunto de anuncios. Qué la reemplaza, cómo usar reglas de valor y controles de cuenta, y qué revisar.
+- [Anuncios de colaboración en Meta](https://www.condadodigital.cl/anuncios-de-colaboracion-meta): Qué son los anuncios de colaboración de Meta, cómo funciona el Creator Marketing Hub, qué permisos pedir a creadores y cómo usarlos en tu pyme.
+- [Live shopping](https://www.condadodigital.cl/live-shopping): Qué es el live shopping, cómo funciona en Instagram, TikTok y Facebook, qué datos hay en Latinoamérica y cómo hacer tu primera venta en vivo como pyme.
+- [Social commerce](https://www.condadodigital.cl/social-commerce): Qué es el social commerce, por qué crece en Chile y Latinoamérica, qué canales usar (Instagram, WhatsApp, TikTok, vivos) y cómo empezar en tu pyme.
+- [Datos propios (first-party data)](https://www.condadodigital.cl/datos-propios): Qué son los datos propios, por qué valen más con la Ley 21.719 y la IA en anuncios, cómo recolectarlos con permiso y cómo usarlos en Meta, Google y email.
+- [Alineación entre marketing y ventas](https://www.condadodigital.cl/alineacion-marketing-y-ventas): Por qué marketing y ventas chocan, qué reveló HubSpot en 3.000 llamadas en Latinoamérica y cómo alinear leads, CRM y metas comunes en tu pyme.
+- [Cuesta de enero](https://www.condadodigital.cl/cuesta-de-enero): Qué es la cuesta de enero, qué dicen los datos del comercio en Chile y cómo ajustar presupuesto, ofertas y campañas de tu pyme en enero y febrero.
+- [Marketing para la vuelta a clases](https://www.condadodigital.cl/marketing-vuelta-a-clases): Calendario de la temporada escolar 2027 en Chile, qué buscan las familias y cómo planificar anuncios, ofertas y contenido de enero a marzo en tu pyme.
+- [Marketing de verano para turismo](https://www.condadodigital.cl/marketing-turismo-verano): Cabañas, hostales, tours y restaurantes: cómo atraer turistas en el verano 2027 con Google, Meta, WhatsApp y reseñas. Con proyecciones de Sernatur.
 
 ## Glosario
 

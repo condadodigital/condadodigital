@@ -157,6 +157,16 @@
   { t: "Sitemap", u: "/que-es-un-sitemap", tipo: "Enciclopedia", k: "sitemap que es un sitemap xml mapa del sitio search console indexacion" },
   { t: "Robots.txt", u: "/robots-txt", tipo: "Enciclopedia", k: "robots txt rastreadores googlebot gptbot google-extended bloquear ia" },
   { t: "AEO y GEO", u: "/aeo-y-geo", tipo: "Enciclopedia", k: "aeo geo optimizacion motores de respuesta generativos chatgpt ai overviews ia" },
+  { t: "Meta Ads en 2027", u: "/meta-ads-2027", tipo: "Enciclopedia", k: "meta ads 2027 andromeda gem muse meta ai tendencias anuncios facebook instagram inteligencia artificial" },
+  { t: "Ubicaciones en Meta Ads", u: "/ubicaciones-meta-ads", tipo: "Enciclopedia", k: "ubicaciones meta ads placements audience network excluir reglas de valor controles de cuenta stories reels" },
+  { t: "Anuncios de colaboración en Meta", u: "/anuncios-de-colaboracion-meta", tipo: "Enciclopedia", k: "anuncios de colaboracion meta partnership ads creator marketing hub creadores influencers permisos whitelisting" },
+  { t: "Live shopping", u: "/live-shopping", tipo: "Enciclopedia", k: "live shopping venta en vivo transmision instagram live tiktok live vender en vivo" },
+  { t: "Social commerce", u: "/social-commerce", tipo: "Enciclopedia", k: "social commerce comercio social vender por redes sociales instagram whatsapp tiktok catalogo" },
+  { t: "Datos propios (first-party data)", u: "/datos-propios", tipo: "Enciclopedia", k: "datos propios first party data ley 21719 datos personales consentimiento cookies base de clientes" },
+  { t: "Alineación entre marketing y ventas", u: "/alineacion-marketing-y-ventas", tipo: "Enciclopedia", k: "alineacion marketing y ventas smarketing lead calificado mql sql sla crm" },
+  { t: "Cuesta de enero", u: "/cuesta-de-enero", tipo: "Enciclopedia", k: "cuesta de enero vender en enero febrero verano ventas bajas liquidacion presupuesto" },
+  { t: "Marketing para la vuelta a clases", u: "/marketing-vuelta-a-clases", tipo: "Enciclopedia", k: "vuelta a clases 2027 temporada escolar utiles escolares uniformes mochilas marzo campanas" },
+  { t: "Marketing de verano para turismo", u: "/marketing-turismo-verano", tipo: "Enciclopedia", k: "marketing turismo verano 2027 cabanas hostales tours restaurantes sernatur reservas resenas" },
   { t: "Glosario de Marketing (168 términos)", u: "/glosario", tipo: "Sección", k: "glosario diccionario terminos cpc cpm ctr cac ltv roas mer ymyl pujas audiencias formatos" },
   { t: "Preguntas frecuentes", u: "/preguntas-frecuentes", tipo: "Sección", k: "faq preguntas que es paid media seo sem aeo geo pixel capi" },
   { t: "Herramientas de Marketing", u: "/herramientas", tipo: "Sección", k: "herramientas google ads meta ga4 gtm looker ahrefs semrush claude chatgpt" },
@@ -531,7 +541,7 @@
 
   (function conde() {
     if (document.body.classList.contains("sin-conde")) return;
-    var URL_CONDE = "/conde.js?v=20261211a", CLAVE = "cd_conde_aviso";
+    var URL_CONDE = "/conde.js?v=20261216a", CLAVE = "cd_conde_aviso";
     var visto = function () { try { return sessionStorage.getItem(CLAVE); } catch (e) { return "1"; } };
     var btn, hint, ping, mod = null, cargando = null;
     var quitarAviso = function () { if (hint) { hint.remove(); hint = null; } if (ping) { ping.remove(); ping = null; } try { sessionStorage.setItem(CLAVE, "1"); } catch (e) {} };

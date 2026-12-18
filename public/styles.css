@@ -1369,6 +1369,13 @@ body>.dq-ov{position:fixed!important;inset:0!important;height:auto!important;bor
 .ef.on .ef-in{transform:rotateY(180deg)}
 .en-vacio{margin:0 0 24px;font-size:17px;color:#55635B}
 .en-vacio a{color:#1E6B47;font-weight:700}
+/* «Ver más guías» de /enciclopedia: sin JS se ven todas; con JS (clase en-js, puesta en el <head>) solo las primeras 24 hasta que enciclopedia.js toma el control (en-listo). 25 = TANDA + 1 de enciclopedia.js */
+.en-js .ef-grid:not(.en-listo)>.ef:nth-child(n+25){display:none}
+.ef.en-fuera{display:none}
+.en-mas{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:40px;text-align:center}
+.en-mas[hidden],.en-mas .pg-btn[hidden]{display:none}
+.en-cuenta{margin:0;font-size:15px;font-weight:700;color:#55635B}
+.en-mas .pg-btn{background:#FFFFFF;cursor:pointer}
 @media (max-width:760px){.pg-ph{left:52px;font-size:16px}.pg-sq{font-size:16px}}
 .gl-letra{margin-bottom:56px}
 .gl-letra[hidden],li.gt[hidden]{display:none}
